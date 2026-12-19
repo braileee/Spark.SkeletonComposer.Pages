@@ -84,19 +84,20 @@ footer a{margin:0 4px}
 <li><a href="#tab-report">11. Report tab</a></li>
 <li><a href="#tab-surface">12. Surface tab</a></li>
 <li><a href="#tab-solids">13. Solids tab</a></li>
-<li><a href="#section">14. Section viewer</a></li>
-<li><a href="#view3d">15. 3D view</a></li>
-<li><a href="#export">16. Export to DWG</a></li>
-<li><a href="#autoupdate">17. Live preview and Update preview</a></li>
-<li><a href="#storage">18. Where the data is stored</a></li>
-<li><a href="#versions">19. AutoCAD and Civil 3D: what differs</a></li>
-<li><a href="#shortcuts">20. Keyboard and mouse</a></li>
-<li><a href="#troubleshooting">21. Troubleshooting</a></li>
-<li><a href="#faq">22. FAQ</a></li>
-<li><a href="#logs">23. Log files</a></li>
-<li><a href="#support">24. Support</a></li>
-<li><a href="#privacy">25. Privacy</a></li>
-<li><a href="#history">26. Version history</a></li>
+<li><a href="#tab-settings">14. Settings tab</a></li>
+<li><a href="#section">15. Section viewer</a></li>
+<li><a href="#view3d">16. 3D view</a></li>
+<li><a href="#export">17. Export to DWG</a></li>
+<li><a href="#autoupdate">18. Live preview and Update preview</a></li>
+<li><a href="#storage">19. Where the data is stored</a></li>
+<li><a href="#versions">20. AutoCAD and Civil 3D: what differs</a></li>
+<li><a href="#shortcuts">21. Keyboard and mouse</a></li>
+<li><a href="#troubleshooting">22. Troubleshooting</a></li>
+<li><a href="#faq">23. FAQ</a></li>
+<li><a href="#logs">24. Log files</a></li>
+<li><a href="#support">25. Support</a></li>
+<li><a href="#privacy">26. Privacy</a></li>
+<li><a href="#history">27. Version history</a></li>
 </ol>
 </nav>
 <main>
@@ -111,7 +112,7 @@ One installation works in AutoCAD and in Civil 3D; what is available in each pro
 <li>Baseline: a 3D polyline or polyline in both products; in Civil 3D also a feature line, an alignment with one of its profiles or a corridor baseline.</li>
 <li>Regions with their own lines and section step; lines built by named methods (width and slope, offset and elevation, slope to surface ...).</li>
 <li>Offset and elevation targets (polylines, 3D polylines, feature lines, alignments), like targets in the Subassembly Composer.</li>
-<li>Slope lines (ticks) on every slope, transitions between two lines, an outer boundary.</li>
+<li>Slope lines (ticks) on every steep link automatically, or between the lines you mark as edges of a slope; transitions between two lines, an outer boundary.</li>
 <li>Section viewer with editing by dragging, a 3D view of the structure, a Report of everything that could not be built.</li>
 <li>Surfaces and solids from the lines (Civil 3D: TIN surfaces; AutoCAD and Civil 3D: AutoCAD surfaces) and export to a new DWG.</li>
 </ul>
@@ -139,18 +140,18 @@ Compositions stored in drawings remain in the .dwg files and do no harm; the dra
 <h2 id="quickstart">5. Getting started</h2>
 <ol>
 <li>Open a drawing that contains a baseline (a 3D polyline or polyline; in Civil 3D also a feature line, alignment or corridor) and run <code>SPKSKELETON</code>. The palette opens and can stay open while you work.</li>
-<li>Click <strong>New</strong> (top of the palette) to create a composition and give it a name.</li>
-<li><strong>1 Baseline</strong>: click <em>Pick baseline in drawing</em> and select the baseline. Its elevations appear in a table and can be edited.</li>
+<li>Click the <strong>New composition</strong> button (plus icon, top of the palette) to create a composition and give it a name.</li>
+<li><strong>1 Baseline</strong>: click the <strong>Pick baseline in drawing</strong> button (arrow icon) and select the baseline. Its elevations appear in a table and can be edited.</li>
 <li><strong>2 Structure</strong>: right-click the baseline and add a line (<em>Add line from baseline</em>), choose left or right, a method such as <em>Width and slope</em>, and the values (for example width 3.5 m, slope -2%). Add more lines to a line with <em>Add line from this line</em>.</li>
-<li>Tick <strong>Live preview</strong> or press <strong>Update preview</strong>: the lines appear in the drawing. The section viewer on the right shows the current station.</li>
+<li>Press the <strong>Update preview</strong> button (blue, in the bottom bar), or tick <strong>Live preview</strong> on the <strong>Settings</strong> tab: the lines appear in the drawing. The section viewer on the right shows the current station.</li>
 <li>Optional: transitions, a surface, solids, <em>Export to DWG...</em>.</li>
 </ol>
 
 <h2 id="palette">6. The palette</h2>
 <p><code>SPKSKELETON</code> opens the Skeleton Composer palette (an AutoCAD <em>PaletteSet</em>). It can be docked left, right or at the bottom, floated, or set to auto-hide; AutoCAD remembers the layout. Running the command again shows the open palette.</p>
 <ul>
-<li><strong>Top bar</strong>: the composition list with <em>New</em> and <em>Delete</em>, the status line and warnings, <em>Update preview</em>, <em>Live preview</em>, the surface button and <em>Export to DWG...</em>.</li>
-<li><strong>Left</strong>: the tabs <em>1 Baseline</em>, <em>2 Structure</em>, <em>3 Transitions</em>, <em>4 Report</em>, <em>5 Surface</em> and <em>6 Solids</em>.</li>
+<li><strong>Top bar</strong>: the composition list with the buttons <em>New composition</em> and <em>Delete composition</em>. <strong>Bottom bar</strong>: the status line and warnings, the buttons <em>Export to DWG...</em>, <em>Create surface</em> (<em>Rebuild surface</em> once the skeleton has one) and <em>Update preview</em>; <em>Out of date</em> when edits are not in the drawing yet, and a small <em>Live</em> label while Live preview is on.</li>
+<li><strong>Left</strong>: the workflow tabs <em>1 Baseline</em>, <em>2 Structure</em>, <em>3 Transitions</em>, <em>4 Report</em>, <em>5 Surface</em> and <em>6 Solids</em>, and last the <em>Settings</em> tab (gear icon) with the display settings and the output settings of the composition.</li>
 <li><strong>Right</strong>: the section viewer and the 3D view, one tab each.</li>
 </ul>
 <p>The palette follows the drawing you work in: switching to another drawing switches the composition list at once and does not write anything into the drawing you left. Closing the palette hides the section line in the plan view; running the command shows it again.</p>
@@ -167,8 +168,9 @@ Compositions stored in drawings remain in the .dwg files and do no harm; the dra
 </table>
 
 <h2 id="tab-baseline">8. Baseline tab</h2>
-<p><em>Pick baseline in drawing</em> selects the baseline. The table lists its points: number, type, station, elevation, grade ahead in %, length ahead, X and Y. Elevations and grades can be edited (like the feature line elevation editor). PIs and elevation points
-are inserted at a picked location and deleted with <em>Delete point</em> (vertices of 3D polylines and polylines, PVIs of a layout profile). <em>Reload</em> reads the baseline from the drawing again.</p>
+<p>All buttons of the palette show an <strong>icon</strong> and no text: hold the mouse over a button (also over a greyed-out one) to see its name, what it does and, where it applies, why it is disabled. The names below are those tooltip names.</p>
+<p>The <strong>Pick baseline in drawing</strong> button selects the baseline. The table lists its points: number, type, station, elevation, grade ahead in %, length ahead, X and Y. Elevations and grades can be edited (like the feature line elevation editor). PIs and elevation points
+are inserted at a picked location and deleted with the <em>Delete point</em> button (trash icon; vertices of 3D polylines and polylines, PVIs of a layout profile). the <em>Reload baseline</em> button (refresh icon) reads the baseline from the drawing again.</p>
 <ul>
 <li>A data shortcut alignment or profile, a surface profile or another non-layout profile is shown read only.</li>
 <li><strong>From a corridor</strong> (Civil 3D): pick a corridor and create a composition from one of its baselines, regions and assemblies, or update an existing composition from the corridor.</li>
@@ -176,12 +178,34 @@ are inserted at a picked location and deleted with <em>Delete point</em> (vertic
 </ul>
 
 <h2 id="tab-structure">9. Structure tab: regions and lines</h2>
-<p>The tab shows every baseline of the drawing as a tree: baseline, its output settings, regions, lines. A filter limits the tree to one baseline. The settings of the selected node are shown below the tree.</p>
+<p>The tab shows every baseline of the drawing as a tree: baseline, regions, lines. A filter limits the tree to one baseline. The settings of the selected node are shown below the tree; the output settings of the composition (section interval, layer prefix, slope lines, surface) are on the <a href="#tab-settings">Settings tab</a>.
+While the drawing has no composition, or the composition has no baseline yet, a note above the tree says what to do first.</p>
 <ul>
 <li>Right-click a baseline: <em>Add empty region at a picked point</em>, <em>Add region at a picked point (copy of the lines there)</em>, <em>Add region at the section station</em>, <em>Pick another baseline</em>, <em>Add line from baseline</em>.</li>
 <li>Right-click a region: add a line, split it at a picked point (the lines are copied), pick the start or the end of the region, copy all its lines to a region of any composition, copy the region with its lines to another composition, create a TIN surface from its lines (Civil 3D), delete it.</li>
 <li>Right-click a line: <em>Add line from this line</em>, copy the line with its child lines to a region, delete it.</li>
-<li><em>Split region at point</em>, <em>Split at section</em>, <em>Delete</em>, <em>Expand all</em>, <em>Collapse all</em> are also buttons above the tree.</li>
+<li>The icon buttons above the tree, in groups: <em>Add line</em> | <em>Split region at picked point</em>, <em>Split region at section</em> | <em>Delete selected</em> | <em>Expand all</em>, <em>Collapse all</em>.</li>
+</ul>
+<h3 id="line-editor">The line editor, several lines, copy and paste of settings</h3>
+<p>The editor under the tree has a <strong>header that stays in place</strong> and a body that scrolls. For a line the header shows its colour, its <em>name</em> (edit it there), the side and link in short, and the icon buttons of the line:
+<em>Add line from this line</em> and <em>Delete line</em>, then <em>Copy settings</em>, <em>Paste all settings</em>, <em>Paste geometry</em> and <em>Paste output</em>. The body starts with what is edited most, so it is visible without scrolling:</p>
+<ol>
+<li>the <em>Link</em>: how the line is derived from its parent (method, slope, width, targets and so on);</li>
+<li><em>From</em> (the parent), <em>Side</em> and <em>Region</em>;</li>
+<li>the <em>Slope lines</em> box with a sentence saying where the line gets slope lines, or why not; the gear button next to it opens the slope line settings of the composition on the Settings tab;</li>
+<li>four <strong>collapsible sections</strong>, closed at first, whose title shows their state: <em>Corners</em> (turn radius and spikes, e.g. &ldquo;radius 30 m &middot; spikes off&rdquo;), <em>Removed points</em> and <em>Straight stretches</em> (how many), and <em>Output</em> (what the line creates, its colour and layer, e.g. &ldquo;3D polyline &middot; Red &middot; SKEL-Edge R&rdquo;).
+Click a title (or press Space on it) to open or close the section. The sections you open stay open when you select another line (until AutoCAD is closed).</li>
+</ol>
+<p>Selecting another node shows its editor from the top. A region has the same layout: its name, the number of lines and the buttons <em>Add line from baseline</em> and <em>Delete region</em> in the header; start, end and section step, then the target mapping in the body.</p>
+<ul>
+<li><strong>Several lines at once:</strong> <em>Ctrl+click</em> a line in the tree to add it to the selection (or to take it out again); <em>Shift+click</em> selects all lines between the line shown and the clicked one (Ctrl+Shift+click adds them to the selection). The selected lines are highlighted in the tree and in the drawing.
+Only lines of the open composition can be selected together; a plain click ends the selection.
+While two or more lines are selected, a banner above the editor lists them, and <strong>a change to a field in the editor is applied to all of them</strong> (side, link and its fields, turn radius, spikes, output, colour, layer, slope lines).
+Name, <em>From</em>, <em>Region</em>, removed points, straight stretches and points dragged in the section stay per line. <em>Apply all settings of this line to the others</em> writes every setting of the shown line to the other selected lines.
+Right-click on one of the selected lines keeps the selection.</li>
+<li><strong>Copy and paste of settings:</strong> right-click a line and choose <em>Copy settings of this line</em>, then right-click another line (or select several) and choose <em>Paste settings</em>: <em>All settings</em>, <em>Geometry only</em> (link, side, turn radius, spikes) or <em>Layer, colour and output only</em>.
+The same functions are icon buttons in the header of the line editor: <em>Copy settings</em> (copy icon) and <em>Paste all settings</em>, <em>Paste geometry</em> and <em>Paste output</em> (clipboard icons; the tooltip of each says what it pastes and from which line). The copy is kept when you switch to another region or composition, so the settings can be pasted to a line of any region of any composition. Names, regions, parents, removed points and straight stretches are never pasted.
+In plain AutoCAD a feature line output (from a drawing made with Civil 3D) is not pasted.</li>
 </ul>
 <p>A region can also keep a list of <em>Removed points</em> of the baseline and <em>Straight stretches</em> (two picked points joined by a straight piece instead of the baseline's curve).</p>
 
@@ -208,20 +232,28 @@ Where a target does not cross a section the default values apply. Every vertex o
 <p>Slopes can be typed in any of these notations: <code>-2%</code>, <code>-20&permil;</code>, <code>-1.5&deg;</code> or <code>1:3</code> (rise:run).</p>
 
 <h3 id="slopelines">Slope lines</h3>
-<p>Slope lines (a long main tick and a short additional tick at adjustable steps, on an adjustable layer) are drawn between a line and its parent on every slope, optionally only from a minimum slope. They are placed at the same baseline stations on both sides,
-perpendicular to the top edge, fanning around outside corners and meeting at the bisector in inside corners. Layer and steps are set for the whole composition.</p>
+<p>Slope lines (a long main tick and a short additional tick at adjustable steps, on an adjustable layer) are drawn on the link between a line and its parent where the link is at least as steep as the <em>minimum slope</em>. They are placed at the same baseline stations on both sides,
+perpendicular to the top edge, fanning around outside corners and meeting at the bisector in inside corners. Layer, steps, minimum slope and the mode are set for the whole composition on the <a href="#tab-settings">Settings tab</a> (the gear button next to the <em>Slope lines</em> box of a line opens it).</p>
+<ul>
+<li><strong>Automatic</strong> (<em>Automatic: on every link at least as steep as the minimum slope</em>): every link that is steep enough gets slope lines, whatever the check boxes of the lines say; the check boxes are greyed out. New compositions start in this mode with a minimum slope of 10&nbsp;%, so road surfaces (a few percent) get none. Turning automatic on with a minimum of 0&nbsp;% sets it to 10&nbsp;%.</li>
+<li><strong>Manual</strong> (automatic off): the <em>Slope lines</em> box of a line means &ldquo;this line is an edge of a slope&rdquo;. A link gets slope lines when <strong>both</strong> lines it joins are on: the line and its parent. The baseline has no box and always counts as on, so a line from the baseline needs only its own box.
+Turning a line on also turns its parent on (the status line names it); turning a line off changes nothing else. The same happens when the box is changed for several selected lines or pasted with the output settings. The text under the box says where the line gets slope lines, or why not.</li>
+<li><strong>Report:</strong> in manual mode a line that is on while neither its parent nor any line starting from it is on, and a pair that is on but gets no slope line at all (for example because the link is never as steep as the minimum slope), are listed as warnings with the reason.</li>
+<li><strong>Drawings of older versions:</strong> there the box of a line alone gave slope lines to its parent. Such a drawing keeps exactly its slope lines (automatic off, the old rule) until you change a <em>Slope lines</em> box or turn automatic on: then the parents of all checked lines are turned on, so every existing slope keeps its slope lines.
+A parent turned on that way may now get slope lines on its own link too (from its parent or from the baseline) where that link is steep enough; the status line names these lines. Raise the minimum slope if flat links should get none.</li>
+</ul>
 
 <h3 id="radius">Turn radius for lines</h3>
 <p>Where the baseline turns, the lines of the section are mitred. A line can be given an <strong>arc radius at turns</strong> so that the corner is rounded instead of sharp; this works also when the baseline itself has no radius (for example a polyline with straight corners).
-Set the radius in the settings of the line; 0 keeps the mitred corner.</p>
+Set the radius in the <em>Corners</em> section of the line editor; 0 keeps the mitred corner.</p>
 
 <h3 id="region-grips">Region grips in the drawing</h3>
-<p>The start and the end station of a region can also be changed in the model space with <strong>grips</strong>: the region limits of the selected composition show grips in the drawing; drag one along the baseline and the station in the palette follows.
-Alternatively use <em>Pick the start of the region</em> and <em>Pick the end of the region</em> in the right-click menu of a region. The section line in the plan view has a grip too (see also <em>Move in plan</em> in the <a href="#section">section viewer</a>).</p>
+<p>The start and the end station of a region can also be changed in the model space with <strong>grips</strong>: the region limits of the selected composition show grips in the drawing (switch them on or off with <em>Region grips in the drawing</em> on the Settings tab); drag one along the baseline and the station in the palette follows.
+Alternatively use <em>Pick the start of the region</em> and <em>Pick the end of the region</em> in the right-click menu of a region. The section line in the plan view has a grip too (see also <em>Move section in plan</em> in the <a href="#section">section viewer</a>).</p>
 
 <h2 id="tab-transitions">10. Transitions tab</h2>
-<p>A transition joins two lines (also of different regions) in a straight line: click <em>Add transition</em>, select the two lines, then pick a point on each. The transition gets the elevations of the lines. With <strong>Trim</strong>, both lines are cut at their point and the part heading towards the other point is dropped,
-so the lines end in the transition. The table lists name, station, from, to, angle, trim and layer of each transition; select one to zoom to it in the drawing. Press <em>Update preview</em> to draw the transitions.</p>
+<p>A transition joins two lines (also of different regions) in a straight line: click the <em>Add transition</em> button, select the two lines, then pick a point on each. The transition gets the elevations of the lines. With <strong>Trim</strong>, both lines are cut at their point and the part heading towards the other point is dropped,
+so the lines end in the transition. The table lists name, station, from, to, angle, trim and layer of each transition; select one to zoom to it in the drawing. Press the <em>Update preview</em> button to draw the transitions.</p>
 
 <h2 id="tab-report">11. Report tab</h2>
 <p>The Report lists what could not be built or was built with default values: the line, the region, the stations, the issue and the coordinates (X, Y, Z of the point). Warnings are yellow, errors red. <em>Check now</em> recomputes the report, <em>Go to line</em> (or selecting an entry) zooms to the place in the drawing.
@@ -243,34 +275,43 @@ The tab title shows the number of entries. After switching drawings the report f
 <li>Layer (empty: <code>&lt;prefix&gt;-SOLID</code>) and <em>Erase the solids of the last run first</em>.</li>
 </ul>
 
-<h2 id="section">14. Section viewer</h2>
-<p>The section viewer shows any station with the target ground and, optionally, an existing ground surface and the skeleton surface. Enter a station or use <em>Pick</em> to pick one in the plan; <em>Fit</em> (or a double-click) zooms to the whole section.</p>
+<h2 id="tab-settings">14. Settings tab</h2>
+<p>The last tab of the left side (gear icon) holds what is not part of the workflow, in four cards:</p>
 <ul>
-<li>Click a link to select and edit it; drag its point to change its slope, distance or deltas.</li>
-<li><em>Show section in plan</em> draws the section line in the drawing; <em>Move in plan</em> moves the section by picking a point (the section also has a grip).</li>
-<li><em>Skeleton surface</em> shows the skeleton surface in the section; <em>Refresh</em> reads the surfaces again.</li>
+<li><strong>Display in the drawing</strong>: <em>Show section in plan</em> (the current section as a yellow line across the skeleton, temporary graphics) and <em>Region grips in the drawing</em> (the start and end of each region as a magenta line with a grip). These two apply to every composition until AutoCAD is closed and are not stored in the drawing.</li>
+<li><strong>Preview</strong>: <em>Live preview</em> (see <a href="#autoupdate">Live preview and Update preview</a>); stored with the composition.</li>
+<li><strong>Section view</strong>: <em>Ground in section</em> (an existing surface drawn as a solid line in the section), <em>Skeleton surface</em> (the surface built from this skeleton, dashed) and <em>Refresh surfaces</em>; stored with the composition. The vertical exaggeration is chosen above the section.</li>
+<li><strong>This composition: output and layers</strong>: the settings of the open composition: <em>Lines (defaults)</em> (section interval, layer prefix), <em>Slope lines</em> (automatic mode, minimum slope, layer, main and additional step, short line length) and <em>Surface</em> (type, name, layers, rebuild with the lines). Before this version they were the <em>Output &amp; layers</em> node of the Structure tree.</li>
 </ul>
 
-<h2 id="view3d">15. 3D view</h2>
+<h2 id="section">15. Section viewer</h2>
+<p>The section viewer shows any station with the target ground and, optionally, an existing ground surface and the skeleton surface. Enter a station or use the <em>Pick station</em> button to pick one in the plan; the <em>Fit section</em> button (or a double-click) zooms to the whole section.</p>
+<ul>
+<li>Click a link to select and edit it; drag its point to change its slope, distance or deltas.</li>
+<li><em>Move section in plan</em> (under the section) lets the section follow the cursor along the baseline; the section line in the plan also has a grip.</li>
+<li>The ground shown in the section, the skeleton surface, <em>Show section in plan</em> and the region grips are set on the <a href="#tab-settings">Settings tab</a>. When there is no baseline yet, the viewer says so.</li>
+</ul>
+
+<h2 id="view3d">16. 3D view</h2>
 <p>The <strong>3D view</strong> tab, next to the section viewer, shows the whole structure or only a region as a simple 3D view of the lines, so you can check the design without leaving the palette. It only displays: it does not change the drawing.
 Orbit, pan and zoom with the mouse.</p>
 
-<h2 id="export">16. Export to DWG</h2>
+<h2 id="export">17. Export to DWG</h2>
 <p><em>Export to DWG...</em> saves the lines, transitions, slope lines and the outer boundary, as they are now, to a new drawing (same coordinates). The copy is a snapshot: it is not linked to the composition, later changes do not update it and the objects in this drawing stay as they are.
 Feature lines are exported as 3D polylines. Choose another file than the current drawing.</p>
 
-<h2 id="autoupdate">17. Live preview and Update preview</h2>
-<p>With <strong>Live preview</strong> on, every edit in the palette and every change of the baseline or of a target surface updates the lines in the drawing (3D polylines and polylines in place); lines erased in the drawing are created again. This can be slow on large surfaces:
+<h2 id="autoupdate">18. Live preview and Update preview</h2>
+<p>With <strong>Live preview</strong> on (Settings tab, stored with the composition; a small <em>Live</em> label next to the <em>Update preview</em> button shows it), every edit in the palette and every change of the baseline or of a target surface updates the lines in the drawing (3D polylines and polylines in place); lines erased in the drawing are created again. This can be slow on large surfaces:
 switch Live preview off and press <strong>Update preview</strong> when you want to see the result. The preview is marked <em>out of date</em> after changes that were not applied yet.</p>
 
-<h2 id="storage">18. Where the data is stored</h2>
+<h2 id="storage">19. Where the data is stored</h2>
 <ul>
 <li>Compositions are stored <strong>in the drawing</strong> as JSON in an Xrecord of the named objects dictionary (<code>SPARK_SKELETON_COMPOSER</code>), so they travel with the DWG. Nothing is stored outside the drawing except log files.</li>
 <li>The lines, slope lines, transitions, surfaces and solids are ordinary drawing objects on the layers you chose; the app finds its own objects again to update them.</li>
 <li>A drawing made in Civil 3D opens in plain AutoCAD without loss; see <a href="#versions">AutoCAD and Civil 3D: what differs</a>.</li>
 </ul>
 
-<h2 id="versions">19. AutoCAD and Civil 3D: what differs</h2>
+<h2 id="versions">20. AutoCAD and Civil 3D: what differs</h2>
 <table>
 <tr><th></th><th>Civil 3D</th><th>AutoCAD (and verticals without Civil 3D)</th></tr>
 <tr><td>Baseline</td><td>3D polyline, polyline, feature line, alignment + profile, corridor baseline</td><td>3D polyline, polyline</td></tr>
@@ -285,7 +326,7 @@ switch Live preview off and press <strong>Update preview</strong> when you want 
 <p>A drawing made with Civil 3D opens in plain AutoCAD without loss: a composition with an alignment, feature line or corridor baseline is listed, its baseline reads <em>needs Civil 3D (...)</em>, nothing is computed or written for it and its stored data is left unchanged on save;
 lines with feature line output report <em>Feature line output needs Civil 3D</em>. Open the drawing in Civil 3D to work on them.</p>
 
-<h2 id="shortcuts">20. Keyboard and mouse</h2>
+<h2 id="shortcuts">21. Keyboard and mouse</h2>
 <table>
 <tr><th>Where</th><th>Action</th></tr>
 <tr><td>Palette</td><td><kbd>F1</kbd> opens this help.</td></tr>
@@ -295,19 +336,19 @@ lines with feature line output report <em>Feature line output needs Civil 3D</em
 <tr><td>Report</td><td>Select an entry: zoom to it in the drawing.</td></tr>
 </table>
 
-<h2 id="troubleshooting">21. Troubleshooting</h2>
+<h2 id="troubleshooting">22. Troubleshooting</h2>
 <table>
 <tr><th>Problem</th><th>What to check</th></tr>
 <tr><td>No ribbon button</td><td>The panel is on the <strong>Add-ins</strong> tab. If it is missing, type <code>SPKSKELETON</code>; check that the folder <code>%AppData%\Autodesk\ApplicationPlugins\Spark.SkeletonComposer.bundle</code> exists and that the product was restarted after the installation.</td></tr>
 <tr><td>The command is unknown</td><td>The bundle was not found or is blocked: check <code>SECURELOAD</code> and the trusted locations, then restart.</td></tr>
 <tr><td>"needs Civil 3D"</td><td>The baseline of this composition is an alignment, feature line or corridor baseline: open the drawing in Civil 3D.</td></tr>
-<tr><td>Lines are not updated</td><td>Switch <em>Live preview</em> on or press <em>Update preview</em>; read the Report tab.</td></tr>
+<tr><td>Lines are not updated</td><td>Switch <em>Live preview</em> on (Settings tab) or press <em>Update preview</em>; read the Report tab.</td></tr>
 <tr><td>The baseline was erased</td><td>Use UNDO, or pick another baseline.</td></tr>
-<tr><td>Slow with a big surface</td><td>Switch Live preview off; use a larger section step in regions that do not need to follow the surface.</td></tr>
+<tr><td>Slow with a big surface</td><td>Switch Live preview off (Settings tab); use a larger section step in regions that do not need to follow the surface.</td></tr>
 <tr><td>The help does not open</td><td>It opens the online page and, without a browser or network, the copy in the <code>Help</code> folder of the bundle.</td></tr>
 </table>
 
-<h2 id="faq">22. FAQ</h2>
+<h2 id="faq">23. FAQ</h2>
 <h4>Does it change my baseline?</h4>
 <p>No, except where you edit elevations or points in the Baseline tab; those edits change the baseline object like the feature line commands do.</p>
 <h4>Can I use it without Civil 3D?</h4>
@@ -317,21 +358,21 @@ lines with feature line output report <em>Feature line output needs Civil 3D</em
 <h4>Can I install it next to Spark.BIM?</h4>
 <p>Yes. The command <code>SPKSKELETON</code> and the assemblies <code>SparkSkeleton.*.dll</code> are different from Spark.BIM's <code>Civil3DSkeletonComposer</code>.</p>
 
-<h2 id="logs">23. Log files</h2>
+<h2 id="logs">24. Log files</h2>
 <p>The app writes a technical trace file, <code>%TEMP%\Spark.BIM\SkeletonComposer.log</code> (at most 5 MB, then <code>SkeletonComposer.log.old</code>): it records errors and a few events such as reading a surface. It contains no drawing contents and is never sent anywhere. If you ask for support you may attach it by e-mail; check it first.
 Libraries of the app can write log files to <code>%LocalAppData%\Spark\Logs</code>.</p>
 
-<h2 id="support">24. Support</h2>
+<h2 id="support">25. Support</h2>
 <p>Publisher: Stanislau Paulavitski<br>
 E-mail: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a><br>
 Online: <a href="https://braileee.github.io/Spark.SkeletonComposer.Pages/">product page</a>, <a href="https://braileee.github.io/Spark.SkeletonComposer.Pages/help/">online help</a>, <a href="https://braileee.github.io/Spark.SkeletonComposer.Pages/privacy-policy.html">privacy policy</a><br>
 Source and issues: <a href="https://github.com/braileee/Spark.SkeletonComposer">https://github.com/braileee/Spark.SkeletonComposer</a></p>
 <p>When you write, please include the app version (1.0.0), the product and year (for example Civil 3D 2026), what you did and the trace file.</p>
 
-<h2 id="privacy">25. Privacy</h2>
+<h2 id="privacy">26. Privacy</h2>
 <p>Spark Skeleton Composer does not collect or transmit personal data or drawing data and makes no network connections. Compositions are stored in your drawing; a trace file stays on your computer. See the <a href="PrivacyPolicy.html">Privacy Policy</a>.</p>
 
-<h2 id="history">26. Version history</h2>
+<h2 id="history">27. Version history</h2>
 <table>
 <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
 <tr><td>1.0.0</td><td>2026-12-19</td><td>Initial release for AutoCAD and Civil 3D 2022 - 2027 from one installer: baselines, regions, lines with named methods, targets, slope lines, transitions, report, section viewer, 3D view, region grips, turn radius, surfaces and solids, export to DWG; drawing switching and deleted baselines handled.</td></tr>
