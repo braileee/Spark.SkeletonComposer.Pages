@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark Skeleton Composer for AutoCAD and Civil 3D - Help</title>
+<style>
+:root { --accent:#1f8a5b; --accent-soft:#e3f4ec; --text:#1f2933; --muted:#5f6c7b; --border:#d6dde6; --code:#f3f5f8; --bg:#ffffff; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font:15px/1.6 "Segoe UI", Arial, sans-serif; color:var(--text); background:var(--bg); }
+header.top { background:linear-gradient(135deg,#14663f,#1f9a68); color:#fff; padding:28px 32px; }
+header.top h1 { margin:0 0 4px; font-size:28px; font-weight:600; }
+header.top p { margin:0; opacity:.9; }
+.layout { display:flex; align-items:flex-start; max-width:1200px; margin:0 auto; }
+nav.toc { position:sticky; top:0; width:290px; flex:0 0 290px; max-height:100vh; overflow:auto; padding:20px 16px 30px 24px; border-right:1px solid var(--border); font-size:14px; }
+nav.toc h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 8px; }
+nav.toc ol { list-style:none; margin:0; padding:0; }
+nav.toc li { margin:1px 0; }
+nav.toc a { display:block; padding:3px 8px; border-radius:4px; color:var(--text); text-decoration:none; }
+nav.toc a:hover { background:var(--accent-soft); color:var(--accent); }
+nav.toc ol ol { padding-left:14px; font-size:13px; }
+main { flex:1; min-width:0; padding:10px 36px 60px; }
+h2 { font-size:23px; margin:42px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--accent-soft); }
+h3 { font-size:18px; margin:28px 0 8px; }
+h4 { font-size:15px; margin:20px 0 4px; }
+p, li { max-width:860px; }
+code, kbd, pre { font-family:Consolas, "Cascadia Mono", monospace; font-size:13px; }
+code { background:var(--code); padding:1px 5px; border-radius:3px; }
+pre { background:var(--code); border:1px solid var(--border); border-radius:6px; padding:10px 14px; overflow:auto; }
+kbd { background:#fff; border:1px solid #b9c3cf; border-bottom-width:2px; border-radius:4px; padding:1px 6px; }
+table { border-collapse:collapse; margin:10px 0 16px; width:100%; max-width:960px; font-size:14px; }
+th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; vertical-align:top; }
+th { background:var(--accent-soft); }
+tr:nth-child(even) td { background:#fafbfc; }
+.note, .warn, .tip { border-left:4px solid var(--accent); background:var(--accent-soft); padding:8px 14px; margin:14px 0; border-radius:0 6px 6px 0; max-width:860px; }
+.warn { border-color:#d97706; background:#fff4e0; }
+.tip { border-color:#2f9e63; background:#e6f6ed; }
+footer { border-top:1px solid var(--border); padding:18px 36px; color:var(--muted); font-size:13px; text-align:center; }
+a { color:var(--accent); }
+@media (max-width:860px) { .layout { display:block; } nav.toc { position:static; width:auto; max-height:none; border-right:0; border-bottom:1px solid var(--border); } main { padding:10px 18px 40px; } }
+@media print { nav.toc { display:none; } header.top { background:#fff; color:#000; } }
+</style>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<style>
+.site-header{background:#14663f;color:#fff;font:15px/1.4 "Segoe UI",system-ui,Arial,sans-serif}
+.site-header .wrap{max-width:1200px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px}
+.site-header a{color:#fff;text-decoration:none}
+.site-header .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
+.site-header .brand img{border-radius:6px}
+.site-header nav a{padding:5px 11px;border-radius:6px;opacity:.92}
+.site-header nav a:hover,.site-header nav a[aria-current="page"]{background:rgba(255,255,255,.16);opacity:1}
+footer a{margin:0 4px}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Skeleton Composer</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../eula.html">License</a><a href="../#support">Support</a></nav></div></header>
+<header class="top">
+<h1>Spark Skeleton Composer</h1>
+<p>Road and grading skeletons for AutoCAD and Civil 3D 2022 - 2027 &middot; Version 1.0.0 &middot; User guide</p>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Table of contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="#overview">1. Overview</a></li>
+<li><a href="#requirements">2. Requirements</a></li>
+<li><a href="#install">3. Installation</a></li>
+<li><a href="#uninstall">4. Uninstallation</a></li>
+<li><a href="#quickstart">5. Getting started</a></li>
+<li><a href="#palette">6. The palette</a></li>
+<li><a href="#concepts">7. Concepts: baseline, regions, lines</a></li>
+<li><a href="#tab-baseline">8. Baseline tab</a></li>
+<li><a href="#tab-structure">9. Structure tab: regions and lines</a>
+ <ol>
+ <li><a href="#methods">Line methods</a></li>
+ <li><a href="#targets">Offset and elevation targets</a></li>
+ <li><a href="#slopes">Slopes</a></li>
+ <li><a href="#slopelines">Slope lines</a></li>
+ <li><a href="#radius">Turn radius for lines</a></li>
+ <li><a href="#region-grips">Region grips in the drawing</a></li>
+ </ol></li>
+<li><a href="#tab-transitions">10. Transitions tab</a></li>
+<li><a href="#tab-report">11. Report tab</a></li>
+<li><a href="#tab-surface">12. Surface tab</a></li>
+<li><a href="#tab-solids">13. Solids tab</a></li>
+<li><a href="#section">14. Section viewer</a></li>
+<li><a href="#view3d">15. 3D view</a></li>
+<li><a href="#export">16. Export to DWG</a></li>
+<li><a href="#autoupdate">17. Live preview and Update preview</a></li>
+<li><a href="#storage">18. Where the data is stored</a></li>
+<li><a href="#versions">19. AutoCAD and Civil 3D: what differs</a></li>
+<li><a href="#shortcuts">20. Keyboard and mouse</a></li>
+<li><a href="#troubleshooting">21. Troubleshooting</a></li>
+<li><a href="#faq">22. FAQ</a></li>
+<li><a href="#logs">23. Log files</a></li>
+<li><a href="#support">24. Support</a></li>
+<li><a href="#privacy">25. Privacy</a></li>
+<li><a href="#history">26. Version history</a></li>
+</ol>
+</nav>
+<main>
+
+<h2 id="overview">1. Overview</h2>
+<p>Spark Skeleton Composer builds a road or grading <strong>skeleton</strong> from a <strong>baseline</strong>: the design lines of a cross section (edges of the carriageway, shoulders, ditches, cut and fill slopes) that are
+placed along the baseline at every station. The way it works is modelled on Civil 3D corridors and Subassembly Composer links: the baseline is split into <strong>regions</strong>, every region has its own <strong>lines</strong> and its own
+section step, and a line hangs from the baseline or from another line.</p>
+<p>The result is ordinary AutoCAD geometry (3D polylines, polylines and, in Civil 3D, feature lines) on layers you choose, plus optional slope lines, transitions between lines, a surface, 3D solids and an export of everything to a new drawing.
+One installation works in AutoCAD and in Civil 3D; what is available in each product is listed in <a href="#versions">AutoCAD and Civil 3D: what differs</a>.</p>
+<ul>
+<li>Baseline: a 3D polyline or polyline in both products; in Civil 3D also a feature line, an alignment with one of its profiles or a corridor baseline.</li>
+<li>Regions with their own lines and section step; lines built by named methods (width and slope, offset and elevation, slope to surface ...).</li>
+<li>Offset and elevation targets (polylines, 3D polylines, feature lines, alignments), like targets in the Subassembly Composer.</li>
+<li>Slope lines (ticks) on every slope, transitions between two lines, an outer boundary.</li>
+<li>Section viewer with editing by dragging, a 3D view of the structure, a Report of everything that could not be built.</li>
+<li>Surfaces and solids from the lines (Civil 3D: TIN surfaces; AutoCAD and Civil 3D: AutoCAD surfaces) and export to a new DWG.</li>
+</ul>
+
+<h2 id="requirements">2. Requirements</h2>
+<ul>
+<li>AutoCAD 2022 - 2027 (64-bit, Windows 10 or 11), the AutoCAD verticals (Architecture, Electrical, Mechanical, MEP, Map 3D) of the same years, or Civil 3D 2022 - 2027.</li>
+<li>AutoCAD LT is not supported (it cannot load .NET plug-ins).</li>
+<li>No administrator rights are needed to install; no internet connection is needed to work.</li>
+</ul>
+
+<h2 id="install">3. Installation</h2>
+<ol>
+<li>Close AutoCAD or Civil 3D.</li>
+<li>Run <code>Spark.SkeletonComposer-Setup-1.0.0.exe</code>. It installs for the current user into <code>%AppData%\Autodesk\ApplicationPlugins\Spark.SkeletonComposer.bundle</code>. It is the same installer for AutoCAD and for Civil 3D, for every release 2022 - 2027.</li>
+<li>Start AutoCAD or Civil 3D. The app is loaded by the Autodesk autoloader: no NETLOAD and no other step is needed. On the <strong>Add-ins</strong> tab, click <strong>Skeleton Composer</strong> in the panel <em>Skeleton Composer</em>, or type <code>SPKSKELETON</code>.</li>
+</ol>
+<p>Silent installation: <code>Spark.SkeletonComposer-Setup-1.0.0.exe /VERYSILENT /SUPPRESSMSGBOXES</code>. The installer starts nothing in the background and adds nothing to the startup of AutoCAD: the plug-in is loaded the first time you use its command.</p>
+<div class="note">Civil 3D loads only the Civil 3D part of the bundle, AutoCAD and the verticals without Civil 3D only the AutoCAD part. Both register the same command, so you never see two of them.</div>
+
+<h2 id="uninstall">4. Uninstallation</h2>
+<p>Close AutoCAD or Civil 3D, open <em>Windows Settings &gt; Apps &gt; Installed apps</em>, select <em>Spark Skeleton Composer</em> and click <em>Uninstall</em>. The whole <code>Spark.SkeletonComposer.bundle</code> folder is removed. Log files (<a href="#logs">Log files</a>) stay and can be deleted by hand.
+Compositions stored in drawings remain in the .dwg files and do no harm; the drawings open normally without the app.</p>
+
+<h2 id="quickstart">5. Getting started</h2>
+<ol>
+<li>Open a drawing that contains a baseline (a 3D polyline or polyline; in Civil 3D also a feature line, alignment or corridor) and run <code>SPKSKELETON</code>. The palette opens and can stay open while you work.</li>
+<li>Click <strong>New</strong> (top of the palette) to create a composition and give it a name.</li>
+<li><strong>1 Baseline</strong>: click <em>Pick baseline in drawing</em> and select the baseline. Its elevations appear in a table and can be edited.</li>
+<li><strong>2 Structure</strong>: right-click the baseline and add a line (<em>Add line from baseline</em>), choose left or right, a method such as <em>Width and slope</em>, and the values (for example width 3.5 m, slope -2%). Add more lines to a line with <em>Add line from this line</em>.</li>
+<li>Tick <strong>Live preview</strong> or press <strong>Update preview</strong>: the lines appear in the drawing. The section viewer on the right shows the current station.</li>
+<li>Optional: transitions, a surface, solids, <em>Export to DWG...</em>.</li>
+</ol>
+
+<h2 id="palette">6. The palette</h2>
+<p><code>SPKSKELETON</code> opens the Skeleton Composer palette (an AutoCAD <em>PaletteSet</em>). It can be docked left, right or at the bottom, floated, or set to auto-hide; AutoCAD remembers the layout. Running the command again shows the open palette.</p>
+<ul>
+<li><strong>Top bar</strong>: the composition list with <em>New</em> and <em>Delete</em>, the status line and warnings, <em>Update preview</em>, <em>Live preview</em>, the surface button and <em>Export to DWG...</em>.</li>
+<li><strong>Left</strong>: the tabs <em>1 Baseline</em>, <em>2 Structure</em>, <em>3 Transitions</em>, <em>4 Report</em>, <em>5 Surface</em> and <em>6 Solids</em>.</li>
+<li><strong>Right</strong>: the section viewer and the 3D view, one tab each.</li>
+</ul>
+<p>The palette follows the drawing you work in: switching to another drawing switches the composition list at once and does not write anything into the drawing you left. Closing the palette hides the section line in the plan view; running the command shows it again.</p>
+
+<h2 id="concepts">7. Concepts: baseline, regions, lines</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Composition</td><td>One skeleton: a baseline, its regions and lines, the output settings (layer prefix, section step, slope lines, surface, solids). A drawing can hold many compositions; they are stored in the drawing.</td></tr>
+<tr><td>Baseline</td><td>The axis the sections are built along. Its stations and elevations come from the drawing.</td></tr>
+<tr><td>Region</td><td>A station range of the baseline, like a corridor region. Each region has its own lines and its own section step (for example 1 m where the lines must follow a surface). Regions can be split, copied and deleted.</td></tr>
+<tr><td>Line</td><td>One design line of the cross section, built at every section on its left or right side. It hangs from the baseline or from another line (like a subassembly link) and is drawn as one 3D polyline, feature line or polyline on its own layer.</td></tr>
+<tr><td>Section</td><td>The cross section at a station. Sections are made at every vertex, every region limit and every section step; corners are mitred and overlaps at inside corners are cut.</td></tr>
+<tr><td>Target</td><td>An object the width or the elevation of a line runs to, like the targets of a subassembly.</td></tr>
+</table>
+
+<h2 id="tab-baseline">8. Baseline tab</h2>
+<p><em>Pick baseline in drawing</em> selects the baseline. The table lists its points: number, type, station, elevation, grade ahead in %, length ahead, X and Y. Elevations and grades can be edited (like the feature line elevation editor). PIs and elevation points
+are inserted at a picked location and deleted with <em>Delete point</em> (vertices of 3D polylines and polylines, PVIs of a layout profile). <em>Reload</em> reads the baseline from the drawing again.</p>
+<ul>
+<li>A data shortcut alignment or profile, a surface profile or another non-layout profile is shown read only.</li>
+<li><strong>From a corridor</strong> (Civil 3D): pick a corridor and create a composition from one of its baselines, regions and assemblies, or update an existing composition from the corridor.</li>
+<li>If the baseline is erased, the status says so, the grid is empty and the lines are <em>not</em> rewritten; UNDO brings everything back. Other compositions are not affected.</li>
+</ul>
+
+<h2 id="tab-structure">9. Structure tab: regions and lines</h2>
+<p>The tab shows every baseline of the drawing as a tree: baseline, its output settings, regions, lines. A filter limits the tree to one baseline. The settings of the selected node are shown below the tree.</p>
+<ul>
+<li>Right-click a baseline: <em>Add empty region at a picked point</em>, <em>Add region at a picked point (copy of the lines there)</em>, <em>Add region at the section station</em>, <em>Pick another baseline</em>, <em>Add line from baseline</em>.</li>
+<li>Right-click a region: add a line, split it at a picked point (the lines are copied), pick the start or the end of the region, copy all its lines to a region of any composition, copy the region with its lines to another composition, create a TIN surface from its lines (Civil 3D), delete it.</li>
+<li>Right-click a line: <em>Add line from this line</em>, copy the line with its child lines to a region, delete it.</li>
+<li><em>Split region at point</em>, <em>Split at section</em>, <em>Delete</em>, <em>Expand all</em>, <em>Collapse all</em> are also buttons above the tree.</li>
+</ul>
+<p>A region can also keep a list of <em>Removed points</em> of the baseline and <em>Straight stretches</em> (two picked points joined by a straight piece instead of the baseline's curve).</p>
+
+<h3 id="methods">Line methods</h3>
+<p>The methods are named after the Subassembly Composer links and grading criteria:</p>
+<table>
+<tr><th>Method</th><th>What it does</th></tr>
+<tr><td>Width and slope</td><td>A width (the offset change) and a slope from the parent point.</td></tr>
+<tr><td>Delta X and delta Y</td><td>Horizontal and vertical distance from the parent point.</td></tr>
+<tr><td>Offset and elevation</td><td>Absolute offset from the baseline and elevation (relative to the baseline).</td></tr>
+<tr><td>Slope to surface</td><td>Cut and fill slopes that run until they meet a ground surface, at any distance (options: use cut, use fill).</td></tr>
+<tr><td>Slope to an elevation</td><td>A slope that runs until an elevation is reached.</td></tr>
+<tr><td>Slope to a relative elevation</td><td>A slope that runs until an elevation above or below the baseline or the parent line is reached.</td></tr>
+<tr><td>Distance on surface</td><td>The elevation is taken from a surface at the given distance.</td></tr>
+<tr><td>Delta X + delta Y</td><td>Combined horizontal and vertical step.</td></tr>
+</table>
+<p>The surface used by <em>Slope to surface</em> and <em>Distance on surface</em> is a TIN or grid surface in Civil 3D and an AutoCAD surface or mesh where the version provides them (see <a href="#tab-surface">Surface tab</a>).</p>
+
+<h3 id="targets">Offset and elevation targets</h3>
+<p>Like in the Subassembly Composer, a line can have an <strong>offset target</strong> (a polyline, 3D polyline, feature line or alignment: the width runs to where it crosses the section) and an <strong>elevation target</strong> (the elevation of a feature line, 3D polyline or polyline at that place). Use <em>Pick</em> and <em>Clear</em> next to the target.
+Where a target does not cross a section the default values apply. Every vertex of a target gets its own section, so the lines follow the target exactly. Each region shows its target mapping.</p>
+
+<h3 id="slopes">Slopes</h3>
+<p>Slopes can be typed in any of these notations: <code>-2%</code>, <code>-20&permil;</code>, <code>-1.5&deg;</code> or <code>1:3</code> (rise:run).</p>
+
+<h3 id="slopelines">Slope lines</h3>
+<p>Slope lines (a long main tick and a short additional tick at adjustable steps, on an adjustable layer) are drawn between a line and its parent on every slope, optionally only from a minimum slope. They are placed at the same baseline stations on both sides,
+perpendicular to the top edge, fanning around outside corners and meeting at the bisector in inside corners. Layer and steps are set for the whole composition.</p>
+
+<h3 id="radius">Turn radius for lines</h3>
+<p>Where the baseline turns, the lines of the section are mitred. A line can be given an <strong>arc radius at turns</strong> so that the corner is rounded instead of sharp; this works also when the baseline itself has no radius (for example a polyline with straight corners).
+Set the radius in the settings of the line; 0 keeps the mitred corner.</p>
+
+<h3 id="region-grips">Region grips in the drawing</h3>
+<p>The start and the end station of a region can also be changed in the model space with <strong>grips</strong>: the region limits of the selected composition show grips in the drawing; drag one along the baseline and the station in the palette follows.
+Alternatively use <em>Pick the start of the region</em> and <em>Pick the end of the region</em> in the right-click menu of a region. The section line in the plan view has a grip too (see also <em>Move in plan</em> in the <a href="#section">section viewer</a>).</p>
+
+<h2 id="tab-transitions">10. Transitions tab</h2>
+<p>A transition joins two lines (also of different regions) in a straight line: click <em>Add transition</em>, select the two lines, then pick a point on each. The transition gets the elevations of the lines. With <strong>Trim</strong>, both lines are cut at their point and the part heading towards the other point is dropped,
+so the lines end in the transition. The table lists name, station, from, to, angle, trim and layer of each transition; select one to zoom to it in the drawing. Press <em>Update preview</em> to draw the transitions.</p>
+
+<h2 id="tab-report">11. Report tab</h2>
+<p>The Report lists what could not be built or was built with default values: the line, the region, the stations, the issue and the coordinates (X, Y, Z of the point). Warnings are yellow, errors red. <em>Check now</em> recomputes the report, <em>Go to line</em> (or selecting an entry) zooms to the place in the drawing.
+The tab title shows the number of entries. After switching drawings the report fills in again in the background.</p>
+
+<h2 id="tab-surface">12. Surface tab</h2>
+<p>Builds a surface from the computed lines: the lines are breaklines, the outermost lines of each section the outer boundary. You choose what to build from: a whole composition (one surface of the composition), regions or single lines, also lines picked in the drawing.</p>
+<ul>
+<li><strong>Civil 3D</strong>: TIN surfaces. Options: one surface from everything checked or one per region / composition, name, layer, the baseline as a breakline, rebuild a surface of the same name instead of creating another. <em>Rebuild the surface together with the lines</em> keeps it in step with the lines.</li>
+<li><strong>AutoCAD and Civil 3D</strong>: AutoCAD surfaces (meshes) can be created from the lines too, in plain AutoCAD and in Civil 3D.</li>
+</ul>
+<p>Surfaces of both kinds can be used as ground in the section viewer, as targets of the slope methods and as the lower side of solids.</p>
+
+<h2 id="tab-solids">13. Solids tab</h2>
+<p>Creates 3D solids along the baseline: in every section the checked lines are the <strong>upper side</strong>; the <strong>lower side</strong> is another set of lines, a surface or a depth. Sections with the same lines make one solid; the end faces are flat (vertical).</p>
+<ul>
+<li><em>Lines</em>: the volume between two sets of lines. <em>Depth</em>: a thickness below the lines (negative: above them). <em>Surfaces</em>: one set of solids per checked surface, the volume between the lines and the surface; both TIN surfaces and AutoCAD surfaces can be used.</li>
+<li><em>Cut every (m)</em>: a solid is cut after this many metres of station (very long solids are slow); 0 = one solid for a whole stretch.</li>
+<li>Layer (empty: <code>&lt;prefix&gt;-SOLID</code>) and <em>Erase the solids of the last run first</em>.</li>
+</ul>
+
+<h2 id="section">14. Section viewer</h2>
+<p>The section viewer shows any station with the target ground and, optionally, an existing ground surface and the skeleton surface. Enter a station or use <em>Pick</em> to pick one in the plan; <em>Fit</em> (or a double-click) zooms to the whole section.</p>
+<ul>
+<li>Click a link to select and edit it; drag its point to change its slope, distance or deltas.</li>
+<li><em>Show section in plan</em> draws the section line in the drawing; <em>Move in plan</em> moves the section by picking a point (the section also has a grip).</li>
+<li><em>Skeleton surface</em> shows the skeleton surface in the section; <em>Refresh</em> reads the surfaces again.</li>
+</ul>
+
+<h2 id="view3d">15. 3D view</h2>
+<p>The <strong>3D view</strong> tab, next to the section viewer, shows the whole structure or only a region as a simple 3D view of the lines, so you can check the design without leaving the palette. It only displays: it does not change the drawing.
+Orbit, pan and zoom with the mouse.</p>
+
+<h2 id="export">16. Export to DWG</h2>
+<p><em>Export to DWG...</em> saves the lines, transitions, slope lines and the outer boundary, as they are now, to a new drawing (same coordinates). The copy is a snapshot: it is not linked to the composition, later changes do not update it and the objects in this drawing stay as they are.
+Feature lines are exported as 3D polylines. Choose another file than the current drawing.</p>
+
+<h2 id="autoupdate">17. Live preview and Update preview</h2>
+<p>With <strong>Live preview</strong> on, every edit in the palette and every change of the baseline or of a target surface updates the lines in the drawing (3D polylines and polylines in place); lines erased in the drawing are created again. This can be slow on large surfaces:
+switch Live preview off and press <strong>Update preview</strong> when you want to see the result. The preview is marked <em>out of date</em> after changes that were not applied yet.</p>
+
+<h2 id="storage">18. Where the data is stored</h2>
+<ul>
+<li>Compositions are stored <strong>in the drawing</strong> as JSON in an Xrecord of the named objects dictionary (<code>SPARK_SKELETON_COMPOSER</code>), so they travel with the DWG. Nothing is stored outside the drawing except log files.</li>
+<li>The lines, slope lines, transitions, surfaces and solids are ordinary drawing objects on the layers you chose; the app finds its own objects again to update them.</li>
+<li>A drawing made in Civil 3D opens in plain AutoCAD without loss; see <a href="#versions">AutoCAD and Civil 3D: what differs</a>.</li>
+</ul>
+
+<h2 id="versions">19. AutoCAD and Civil 3D: what differs</h2>
+<table>
+<tr><th></th><th>Civil 3D</th><th>AutoCAD (and verticals without Civil 3D)</th></tr>
+<tr><td>Baseline</td><td>3D polyline, polyline, feature line, alignment + profile, corridor baseline</td><td>3D polyline, polyline</td></tr>
+<tr><td>Line output</td><td>3D polyline, polyline, feature line</td><td>3D polyline, polyline</td></tr>
+<tr><td>Compositions from a corridor</td><td>yes</td><td>no</td></tr>
+<tr><td>TIN surface (tab Surface)</td><td>yes</td><td>no</td></tr>
+<tr><td>AutoCAD surface / mesh from the lines</td><td>yes</td><td>yes</td></tr>
+<tr><td>Surfaces as targets, section ground, solid bottom</td><td>TIN, grid and AutoCAD surfaces</td><td>AutoCAD surfaces</td></tr>
+<tr><td>Offset / elevation targets</td><td>polyline, 3D polyline, feature line, alignment</td><td>polyline, 3D polyline</td></tr>
+<tr><td>Regions, region grips, lines, turn radius, slope lines, transitions, solids, section viewer, 3D view, report, export to DWG</td><td>yes</td><td>yes</td></tr>
+</table>
+<p>A drawing made with Civil 3D opens in plain AutoCAD without loss: a composition with an alignment, feature line or corridor baseline is listed, its baseline reads <em>needs Civil 3D (...)</em>, nothing is computed or written for it and its stored data is left unchanged on save;
+lines with feature line output report <em>Feature line output needs Civil 3D</em>. Open the drawing in Civil 3D to work on them.</p>
+
+<h2 id="shortcuts">20. Keyboard and mouse</h2>
+<table>
+<tr><th>Where</th><th>Action</th></tr>
+<tr><td>Palette</td><td><kbd>F1</kbd> opens this help.</td></tr>
+<tr><td>Structure tree</td><td>Right-click: the context menus of baseline, region and line.</td></tr>
+<tr><td>Section viewer</td><td>Drag a point: edit the link. Double-click: fit. Wheel: zoom.</td></tr>
+<tr><td>3D view</td><td>Orbit, pan and zoom with the mouse.</td></tr>
+<tr><td>Report</td><td>Select an entry: zoom to it in the drawing.</td></tr>
+</table>
+
+<h2 id="troubleshooting">21. Troubleshooting</h2>
+<table>
+<tr><th>Problem</th><th>What to check</th></tr>
+<tr><td>No ribbon button</td><td>The panel is on the <strong>Add-ins</strong> tab. If it is missing, type <code>SPKSKELETON</code>; check that the folder <code>%AppData%\Autodesk\ApplicationPlugins\Spark.SkeletonComposer.bundle</code> exists and that the product was restarted after the installation.</td></tr>
+<tr><td>The command is unknown</td><td>The bundle was not found or is blocked: check <code>SECURELOAD</code> and the trusted locations, then restart.</td></tr>
+<tr><td>"needs Civil 3D"</td><td>The baseline of this composition is an alignment, feature line or corridor baseline: open the drawing in Civil 3D.</td></tr>
+<tr><td>Lines are not updated</td><td>Switch <em>Live preview</em> on or press <em>Update preview</em>; read the Report tab.</td></tr>
+<tr><td>The baseline was erased</td><td>Use UNDO, or pick another baseline.</td></tr>
+<tr><td>Slow with a big surface</td><td>Switch Live preview off; use a larger section step in regions that do not need to follow the surface.</td></tr>
+<tr><td>The help does not open</td><td>It opens the online page and, without a browser or network, the copy in the <code>Help</code> folder of the bundle.</td></tr>
+</table>
+
+<h2 id="faq">22. FAQ</h2>
+<h4>Does it change my baseline?</h4>
+<p>No, except where you edit elevations or points in the Baseline tab; those edits change the baseline object like the feature line commands do.</p>
+<h4>Can I use it without Civil 3D?</h4>
+<p>Yes. In AutoCAD it works with 3D polyline and polyline baselines; see <a href="#versions">the table</a>.</p>
+<h4>Does it need internet?</h4>
+<p>No. The app makes no network connections. Only the Help button / F1 opens the online page in your browser.</p>
+<h4>Can I install it next to Spark.BIM?</h4>
+<p>Yes. The command <code>SPKSKELETON</code> and the assemblies <code>SparkSkeleton.*.dll</code> are different from Spark.BIM's <code>Civil3DSkeletonComposer</code>.</p>
+
+<h2 id="logs">23. Log files</h2>
+<p>The app writes a technical trace file, <code>%TEMP%\Spark.BIM\SkeletonComposer.log</code> (at most 5 MB, then <code>SkeletonComposer.log.old</code>): it records errors and a few events such as reading a surface. It contains no drawing contents and is never sent anywhere. If you ask for support you may attach it by e-mail; check it first.
+Libraries of the app can write log files to <code>%LocalAppData%\Spark\Logs</code>.</p>
+
+<h2 id="support">24. Support</h2>
+<p>Publisher: Stanislau Paulavitski<br>
+E-mail: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a><br>
+Online: <a href="https://braileee.github.io/Spark.SkeletonComposer.Pages/">product page</a>, <a href="https://braileee.github.io/Spark.SkeletonComposer.Pages/help/">online help</a>, <a href="https://braileee.github.io/Spark.SkeletonComposer.Pages/privacy-policy.html">privacy policy</a><br>
+Source and issues: <a href="https://github.com/braileee/Spark.SkeletonComposer">https://github.com/braileee/Spark.SkeletonComposer</a></p>
+<p>When you write, please include the app version (1.0.0), the product and year (for example Civil 3D 2026), what you did and the trace file.</p>
+
+<h2 id="privacy">25. Privacy</h2>
+<p>Spark Skeleton Composer does not collect or transmit personal data or drawing data and makes no network connections. Compositions are stored in your drawing; a trace file stays on your computer. See the <a href="PrivacyPolicy.html">Privacy Policy</a>.</p>
+
+<h2 id="history">26. Version history</h2>
+<table>
+<tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+<tr><td>1.0.0</td><td>2026-12-19</td><td>Initial release for AutoCAD and Civil 3D 2022 - 2027 from one installer: baselines, regions, lines with named methods, targets, slope lines, transitions, report, section viewer, 3D view, region grips, turn radius, surfaces and solids, export to DWG; drawing switching and deleted baselines handled.</td></tr>
+</table>
+
+</main>
+</div>
+<footer>Spark Skeleton Composer 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="../">Home</a> &middot; <a href="../eula.html">License</a> &middot; <a href="../#support">Support</a></footer>
+</body>
+</html>

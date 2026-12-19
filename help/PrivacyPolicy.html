@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Spark Skeleton Composer privacy policy: the app collects no personal data and makes no network connections.">
+<title>Privacy Policy - Spark Skeleton Composer</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Skeleton Composer</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/">Help</a><a href="../privacy-policy.html" aria-current="page">Privacy</a><a href="../eula.html">License</a><a href="../#support">Support</a></nav></div></header>
+<main class="page">
+<h1>Privacy Policy</h1>
+<p class="muted">Spark Skeleton Composer for AutoCAD and Civil 3D &middot; Effective date: 2026-12-19</p>
+<h2>Summary</h2>
+<p>Spark Skeleton Composer does not collect, store on any server, transmit or share personal data or drawing data. Everything it does happens on your computer, inside your AutoCAD or Civil 3D session. The app makes <strong>no network connections</strong> of its own: it has no update check, no telemetry and no accounts.</p>
+
+<h2>Who is responsible</h2>
+<p>Stanislau Paulavitski, publisher of Spark Skeleton Composer. Contact: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a>.</p>
+
+<h2>What data the app handles</h2>
+<ul>
+<li><strong>Drawing data.</strong> The app reads the objects of the drawing you are working in (the baseline, target objects and surfaces you pick) to compute the skeleton, and stores your compositions inside the same drawing file (the dictionary <code>SPARK_SKELETON_COMPOSER</code> of the named objects dictionary). The lines, surfaces and solids it creates are ordinary objects of the drawing. When you use <em>Export to DWG</em>, the result goes to the file you chose. The data stays in your drawing and in the files you create; the publisher never receives it.</li>
+<li><strong>Trace file.</strong> <code>%TEMP%\Spark.BIM\SkeletonComposer.log</code> (and <code>SkeletonComposer.log.old</code>) holds technical messages and error details to help with troubleshooting, up to about 5 MB. It does not contain drawing contents and is never sent anywhere. If you ask for support you may send it by e-mail yourself; check it first.</li>
+<li><strong>Other log files.</strong> The shared logging library of the app can write files to <code>%LocalAppData%\Spark\Logs</code>. They are technical, stay on your computer and are never sent anywhere.</li>
+<li>The app keeps no settings file outside the drawing.</li>
+</ul>
+
+<h2>Network</h2>
+<p>None. The only thing that touches the network is your web browser when you press <kbd>F1</kbd> and the app opens the online help page (<code>braileee.github.io</code>, GitHub Pages) for you. That is a normal page view in your browser, under GitHub's privacy statement; without a network the copy of the help that is installed with the app is opened instead.</p>
+
+<h2>What the app does not do</h2>
+<ul>
+<li>No telemetry, no analytics, no advertising, no cookies, no accounts, no licence activation.</li>
+<li>No collection of names, e-mail addresses, licence data, computer identifiers or usage statistics.</li>
+<li>No sharing of data with third parties.</li>
+</ul>
+
+<h2>Deleting the data</h2>
+<p>Delete the files in <code>%TEMP%\Spark.BIM</code> (or the whole folder) and the folder <code>%LocalAppData%\Spark\Logs</code> to remove the trace and log files. Compositions are removed with the Delete button in the app (or by deleting the drawing); lines, surfaces and solids created from them are ordinary drawing objects that you can erase. Uninstalling the app removes its program files.</p>
+
+<h2>Children</h2>
+<p>The app is a professional tool and is not directed at children. It collects no data from anybody.</p>
+
+<h2>Autodesk App Store</h2>
+<p>If you download the app from the Autodesk App Store, Autodesk's own privacy statement governs the store and the download. This policy covers the app itself.</p>
+
+<h2>Changes</h2>
+<p>If the app ever changes how it handles data, this policy will be updated before the change and the effective date will change.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a></p>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Spark Skeleton Composer 1.0.0 &middot; &copy; 2026 Stanislau Paulavitski</p><p><a href="../">Home</a> &middot; <a href="../help/">Help</a> &middot; <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../eula.html">License</a> &middot; <a href="../#support">Support</a></p></div></footer>
+</body>
+</html>
