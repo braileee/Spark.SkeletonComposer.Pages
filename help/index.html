@@ -114,7 +114,7 @@ One installation works in AutoCAD and in Civil 3D; what is available in each pro
 <li>Regions with their own lines and section step; lines built by named methods (width and slope, offset and elevation, slope to surface ...).</li>
 <li>Offset and elevation targets (polylines, 3D polylines, feature lines, alignments), like targets in the Subassembly Composer.</li>
 <li>Slope lines (ticks) on every steep link automatically, or between the lines you mark as edges of a slope; transitions between two lines, an outer boundary.</li>
-<li>Section viewer with editing by dragging, a 3D view of the structure, a Report of everything that could not be built.</li>
+<li>Section viewer with a quick editor next to the selected line, a 3D view of the structure, a Report of everything that could not be built.</li>
 <li>Surfaces and solids from the lines (Civil 3D: TIN surfaces; AutoCAD and Civil 3D: AutoCAD surfaces) and export to a new DWG.</li>
 </ul>
 
@@ -202,7 +202,7 @@ Click a title (or press Space on it) to open or close the section. The sections 
 <li><strong>Several lines at once:</strong> <em>Ctrl+click</em> a line in the tree to add it to the selection (or to take it out again); <em>Shift+click</em> selects all lines between the line shown and the clicked one (Ctrl+Shift+click adds them to the selection). The selected lines are highlighted in the tree and in the drawing.
 Only lines of the open composition can be selected together; a plain click ends the selection.
 While two or more lines are selected, a banner above the editor lists them, and <strong>a change to a field in the editor is applied to all of them</strong> (side, link and its fields, turn radius, spikes, output, colour, layer, slope lines).
-Name, <em>From</em>, <em>Region</em>, removed points, straight stretches and points dragged in the section stay per line. <em>Apply all settings of this line to the others</em> writes every setting of the shown line to the other selected lines.
+Name, <em>From</em>, <em>Region</em>, removed points, straight stretches stay per line. <em>Apply all settings of this line to the others</em> writes every setting of the shown line to the other selected lines.
 Right-click on one of the selected lines keeps the selection.</li>
 <li><strong>Copy and paste of settings:</strong> right-click a line and choose <em>Copy settings of this line</em>, then right-click another line (or select several) and choose <em>Paste settings</em>: <em>All settings</em>, <em>Geometry only</em> (link, side, turn radius, spikes) or <em>Layer, colour and output only</em>.
 The same functions are icon buttons in the header of the line editor: <em>Copy settings</em> (copy icon) and <em>Paste all settings</em>, <em>Paste geometry</em> and <em>Paste output</em> (clipboard icons; the tooltip of each says what it pastes and from which line). The copy is kept when you switch to another region or composition, so the settings can be pasted to a line of any region of any composition. Names, regions, parents, removed points and straight stretches are never pasted.
@@ -278,7 +278,7 @@ The tab title shows the number of entries. After switching drawings the report f
 </ul>
 
 <h2 id="tab-schedule">14. Schedule tab</h2>
-<p>The tab <em>7 Schedule</em> lists lengths, areas and volumes in three cards. Units are those of the drawing, taken as metres. The buttons at the top are <em>Refresh</em> (computes the lines again, like <em>Check now</em> on the Report tab, and reads the drawing again) and <em>Copy to clipboard</em> (the three tables as text separated by tabs, one block per table, numbers in your regional format: paste them into Excel).</p>
+<p>The tab <em>7 Schedule</em> lists lengths, areas and volumes in three cards. The drawing units are taken as metres; the tables show them in the length unit of the <a href="#tab-settings">Settings tab</a> (areas and volumes in its square and cubic unit). The buttons at the top are <em>Insert tables in the drawing</em>, <em>Export to Excel</em>, <em>Refresh</em> (computes the lines again, like <em>Check now</em> on the Report tab, and reads the drawing again) and <em>Copy to clipboard</em> (the three tables as text separated by tabs, one block per table, numbers in your regional format: paste them into Excel). <em>Export to Excel</em> asks for a file name (<em>&lt;composition&gt; schedule.xlsx</em>) and saves a workbook with one sheet per table that has rows (<em>Lines</em>, <em>Surfaces</em>, <em>Solids</em>): a styled header row with the unit symbols, numbers as real numbers in the display unit, unknown values empty. <em>Insert tables in the drawing</em> asks for a point (the upper left corner of the first table) and inserts one AutoCAD table per table that has rows, stacked downward, each with a title row, a header row and the data rows, in model space on the layer <code>SKEL-SCHEDULE</code>, in the current table style, with the <em>Table text height</em> typed at the top of the tab (drawing units, default 2.5, remembered). The clipboard, Excel and the tables in the drawing show the same rows in the same units.</p>
 <ul>
 <li><strong>Lines (open composition)</strong>: one row for the baseline, then one row per line in the order of the Structure tree (region, then line); columns <em>Line</em>, <em>Region</em>, <em>2D length</em> (plan) and <em>3D length</em> (with the elevations). The lengths are those of the <strong>last computation</strong> (pieces of a line over several stretches are added); the baseline row is the length of the whole baseline, not only of the regions. A note says when the lengths are out of date: press <em>Update preview</em> (or <em>Refresh</em>). A line that has not been computed shows a dash. Below the table: the total of the lines (without the baseline).</li>
 <li><strong>Surfaces</strong>: the surfaces this plug-in made in the drawing &ndash; the own surface of every composition and the surfaces of the Surface tab (Civil 3D TIN surfaces, AutoCAD meshes, AutoCAD surfaces) &ndash; with <em>Name</em>, <em>Type</em>, <em>Composition</em> (only for the own surface of a composition), <em>2D area</em> and <em>3D area</em>.</li>
@@ -287,8 +287,9 @@ The tab title shows the number of entries. After switching drawings the report f
 <p>Surfaces and solids are found by a label (XData <code>SPARK_SKELETON_OUTPUT</code>) the plug-in writes on what it creates, so surfaces and solids made by an earlier version of the plug-in carry no label: AutoCAD meshes and surfaces made earlier are found by their older label; a TIN surface made earlier is found only as the own surface of a composition. The drawing is read only when you open the tab, press <em>Refresh</em> and after the plug-in wrote a surface or a solid. A dash means the value could not be read (for example an AutoCAD surface that cannot be divided into faces).</p>
 
 <h2 id="tab-settings">15. Settings tab</h2>
-<p>The last tab of the left side (gear icon) holds what is not part of the workflow, in four cards:</p>
+<p>The last tab of the left side (gear icon) holds what is not part of the workflow, in five cards:</p>
 <ul>
+<li><strong>Units</strong>: how slopes and lengths are <em>shown and typed</em>: <em>Slope</em> as percent (-2.5%), per mille (-25&permil;), degrees (-1.43&deg;) or rise:run (1:40); <em>Length</em> as millimetres, centimetres, metres, feet or inches. The values stay stored in the drawing in metres (and slopes as typed); only the display changes: the slope and cut slope fields, the width, delta, offset, elevation, turn radius and spike fields of the line editor and of the quick editor in the section, the texts of the tree, the link label in the section and the Schedule tab. A bare number gets the format of the setting (for rise:run a bare <em>n</em> means 1:<em>n</em>); any format can be typed whatever the setting (<code>1:3</code>, <code>5%</code>, <code>2.5&deg;</code>), and a length can carry a unit (<code>2ft</code>, <code>150mm</code>, <code>12in</code>, <code>3.5m</code>). Stations, the section interval, the steps of the slope lines, the depth of solids and the baseline table keep the drawing units. The choice is kept per user (<code>%APPDATA%\Spark.SkeletonComposer\settings.json</code>), not in the drawing.</li>
 <li><strong>Display in the drawing</strong>: <em>Show section in plan</em> (the current section as a yellow line across the skeleton, temporary graphics) and <em>Region grips in the drawing</em> (the start and end of each region as a magenta line with a grip). These two apply to every composition until AutoCAD is closed and are not stored in the drawing.</li>
 <li><strong>Preview</strong>: <em>Live preview</em> (see <a href="#autoupdate">Live preview and Update preview</a>); stored with the composition.</li>
 <li><strong>Section view</strong>: <em>Ground in section</em> (an existing surface drawn as a solid line in the section), <em>Skeleton surface</em> (the surface built from this skeleton, dashed) and <em>Refresh surfaces</em>; stored with the composition. The vertical exaggeration is chosen above the section.</li>
@@ -298,7 +299,7 @@ The tab title shows the number of entries. After switching drawings the report f
 <h2 id="section">16. Section viewer</h2>
 <p>The section viewer shows any station with the target ground and, optionally, an existing ground surface and the skeleton surface. Enter a station or use the <em>Pick station</em> button to pick one in the plan; the <em>Fit section</em> button (or a double-click) zooms to the whole section.</p>
 <ul>
-<li>Click a link to select and edit it; drag its point to change its slope, distance or deltas.</li>
+<li>Click a link or a point to select its line: a small <strong>quick editor</strong> opens next to the point with the fields of the line's method (for <em>Width and slope</em>: width and slope; for <em>Delta X and delta Y</em>: both deltas; and so on, in the same order as in the line editor). <kbd>Enter</kbd> applies the typed value and the preview updates, <kbd>Esc</kbd> or the close button hides the editor until another line is selected. It is not shown for the baseline, a region or several selected lines, or when the point is outside the visible part of the section. Points cannot be dragged in the section; the full settings (method, targets, surface, reverse direction) are in the Structure tab.</li>
 <li><em>Move section in plan</em> (under the section) lets the section follow the cursor along the baseline; the section line in the plan also has a grip.</li>
 <li>The ground shown in the section, the skeleton surface, <em>Show section in plan</em> and the region grips are set on the <a href="#tab-settings">Settings tab</a>. When there is no baseline yet, the viewer says so.</li>
 </ul>
@@ -317,7 +318,7 @@ switch Live preview off and press <strong>Update preview</strong> when you want 
 
 <h2 id="storage">20. Where the data is stored</h2>
 <ul>
-<li>Compositions are stored <strong>in the drawing</strong> as JSON in an Xrecord of the named objects dictionary (<code>SPARK_SKELETON_COMPOSER</code>), so they travel with the DWG. Nothing is stored outside the drawing except log files.</li>
+<li>Compositions are stored <strong>in the drawing</strong> as JSON in an Xrecord of the named objects dictionary (<code>SPARK_SKELETON_COMPOSER</code>), so they travel with the DWG. Nothing is stored outside the drawing except log files and the user settings file (<code>%APPDATA%\Spark.SkeletonComposer\settings.json</code>: display units, table text height).</li>
 <li>The lines, slope lines, transitions, surfaces and solids are ordinary drawing objects on the layers you chose; the app finds its own objects again to update them.</li>
 <li>A drawing made in Civil 3D opens in plain AutoCAD without loss; see <a href="#versions">AutoCAD and Civil 3D: what differs</a>.</li>
 </ul>
@@ -342,7 +343,7 @@ lines with feature line output report <em>Feature line output needs Civil 3D</em
 <tr><th>Where</th><th>Action</th></tr>
 <tr><td>Palette</td><td><kbd>F1</kbd> opens this help.</td></tr>
 <tr><td>Structure tree</td><td>Right-click: the context menus of baseline, region and line.</td></tr>
-<tr><td>Section viewer</td><td>Drag a point: edit the link. Double-click: fit. Wheel: zoom.</td></tr>
+<tr><td>Section viewer</td><td>Click a line: select it and open its quick editor (<kbd>Enter</kbd> applies, <kbd>Esc</kbd> closes). Double-click: fit. Wheel: zoom. Right or middle button drag: pan.</td></tr>
 <tr><td>3D view</td><td>Orbit, pan and zoom with the mouse.</td></tr>
 <tr><td>Report</td><td>Select an entry: zoom to it in the drawing.</td></tr>
 </table>
