@@ -84,20 +84,21 @@ footer a{margin:0 4px}
 <li><a href="#tab-report">11. Report tab</a></li>
 <li><a href="#tab-surface">12. Surface tab</a></li>
 <li><a href="#tab-solids">13. Solids tab</a></li>
-<li><a href="#tab-settings">14. Settings tab</a></li>
-<li><a href="#section">15. Section viewer</a></li>
-<li><a href="#view3d">16. 3D view</a></li>
-<li><a href="#export">17. Export to DWG</a></li>
-<li><a href="#autoupdate">18. Live preview and Update preview</a></li>
-<li><a href="#storage">19. Where the data is stored</a></li>
-<li><a href="#versions">20. AutoCAD and Civil 3D: what differs</a></li>
-<li><a href="#shortcuts">21. Keyboard and mouse</a></li>
-<li><a href="#troubleshooting">22. Troubleshooting</a></li>
-<li><a href="#faq">23. FAQ</a></li>
-<li><a href="#logs">24. Log files</a></li>
-<li><a href="#support">25. Support</a></li>
-<li><a href="#privacy">26. Privacy</a></li>
-<li><a href="#history">27. Version history</a></li>
+<li><a href="#tab-schedule">14. Schedule tab</a></li>
+<li><a href="#tab-settings">15. Settings tab</a></li>
+<li><a href="#section">16. Section viewer</a></li>
+<li><a href="#view3d">17. 3D view</a></li>
+<li><a href="#export">18. Export to DWG</a></li>
+<li><a href="#autoupdate">19. Live preview and Update preview</a></li>
+<li><a href="#storage">20. Where the data is stored</a></li>
+<li><a href="#versions">21. AutoCAD and Civil 3D: what differs</a></li>
+<li><a href="#shortcuts">22. Keyboard and mouse</a></li>
+<li><a href="#troubleshooting">23. Troubleshooting</a></li>
+<li><a href="#faq">24. FAQ</a></li>
+<li><a href="#logs">25. Log files</a></li>
+<li><a href="#support">26. Support</a></li>
+<li><a href="#privacy">27. Privacy</a></li>
+<li><a href="#history">28. Version history</a></li>
 </ol>
 </nav>
 <main>
@@ -151,7 +152,7 @@ Compositions stored in drawings remain in the .dwg files and do no harm; the dra
 <p><code>SPKSKELETON</code> opens the Skeleton Composer palette (an AutoCAD <em>PaletteSet</em>). It can be docked left, right or at the bottom, floated, or set to auto-hide; AutoCAD remembers the layout. Running the command again shows the open palette.</p>
 <ul>
 <li><strong>Top bar</strong>: the composition list with the buttons <em>New composition</em> and <em>Delete composition</em>. <strong>Bottom bar</strong>: the status line and warnings, the buttons <em>Export to DWG...</em>, <em>Create surface</em> (<em>Rebuild surface</em> once the skeleton has one) and <em>Update preview</em>; <em>Out of date</em> when edits are not in the drawing yet, and a small <em>Live</em> label while Live preview is on.</li>
-<li><strong>Left</strong>: the workflow tabs <em>1 Baseline</em>, <em>2 Structure</em>, <em>3 Transitions</em>, <em>4 Report</em>, <em>5 Surface</em> and <em>6 Solids</em>, and last the <em>Settings</em> tab (gear icon) with the display settings and the output settings of the composition.</li>
+<li><strong>Left</strong>: the workflow tabs <em>1 Baseline</em>, <em>2 Structure</em>, <em>3 Transitions</em>, <em>4 Report</em>, <em>5 Surface</em>, <em>6 Solids</em> and <em>7 Schedule</em>, and last the <em>Settings</em> tab (gear icon) with the display settings and the output settings of the composition.</li>
 <li><strong>Right</strong>: the section viewer and the 3D view, one tab each.</li>
 </ul>
 <p>The palette follows the drawing you work in: switching to another drawing switches the composition list at once and does not write anything into the drawing you left. Closing the palette hides the section line in the plan view; running the command shows it again.</p>
@@ -210,6 +211,7 @@ In plain AutoCAD a feature line output (from a drawing made with Civil 3D) is no
 <p>A region can also keep a list of <em>Removed points</em> of the baseline and <em>Straight stretches</em> (two picked points joined by a straight piece instead of the baseline's curve).</p>
 
 <h3 id="methods">Line methods</h3>
+<p>In the line editor the fields of the chosen method follow its name: <em>Method</em>, then its values in the order of the method name (for <em>Width and slope</em>: width, then slope), and <strong>Reverse direction</strong> last, in its own <em>Direction</em> column on the same line as the fields. <em>Slope to surface</em> shows fill slope, the <em>Fill / cut</em> check boxes, cut slope and the target surface.</p>
 <p>The methods are named after the Subassembly Composer links and grading criteria:</p>
 <table>
 <tr><th>Method</th><th>What it does</th></tr>
@@ -275,7 +277,16 @@ The tab title shows the number of entries. After switching drawings the report f
 <li>Layer (empty: <code>&lt;prefix&gt;-SOLID</code>) and <em>Erase the solids of the last run first</em>.</li>
 </ul>
 
-<h2 id="tab-settings">14. Settings tab</h2>
+<h2 id="tab-schedule">14. Schedule tab</h2>
+<p>The tab <em>7 Schedule</em> lists lengths, areas and volumes in three cards. Units are those of the drawing, taken as metres. The buttons at the top are <em>Refresh</em> (computes the lines again, like <em>Check now</em> on the Report tab, and reads the drawing again) and <em>Copy to clipboard</em> (the three tables as text separated by tabs, one block per table, numbers in your regional format: paste them into Excel).</p>
+<ul>
+<li><strong>Lines (open composition)</strong>: one row for the baseline, then one row per line in the order of the Structure tree (region, then line); columns <em>Line</em>, <em>Region</em>, <em>2D length</em> (plan) and <em>3D length</em> (with the elevations). The lengths are those of the <strong>last computation</strong> (pieces of a line over several stretches are added); the baseline row is the length of the whole baseline, not only of the regions. A note says when the lengths are out of date: press <em>Update preview</em> (or <em>Refresh</em>). A line that has not been computed shows a dash. Below the table: the total of the lines (without the baseline).</li>
+<li><strong>Surfaces</strong>: the surfaces this plug-in made in the drawing &ndash; the own surface of every composition and the surfaces of the Surface tab (Civil 3D TIN surfaces, AutoCAD meshes, AutoCAD surfaces) &ndash; with <em>Name</em>, <em>Type</em>, <em>Composition</em> (only for the own surface of a composition), <em>2D area</em> and <em>3D area</em>.</li>
+<li><strong>Solids</strong>: the solids made on the Solids tab with <em>Name</em>, <em>Layer</em> and <em>Volume</em>. A mesh that was kept because AutoCAD did not accept it as a solid is listed too, with its volume if the mesh is closed.</li>
+</ul>
+<p>Surfaces and solids are found by a label (XData <code>SPARK_SKELETON_OUTPUT</code>) the plug-in writes on what it creates, so surfaces and solids made by an earlier version of the plug-in carry no label: AutoCAD meshes and surfaces made earlier are found by their older label; a TIN surface made earlier is found only as the own surface of a composition. The drawing is read only when you open the tab, press <em>Refresh</em> and after the plug-in wrote a surface or a solid. A dash means the value could not be read (for example an AutoCAD surface that cannot be divided into faces).</p>
+
+<h2 id="tab-settings">15. Settings tab</h2>
 <p>The last tab of the left side (gear icon) holds what is not part of the workflow, in four cards:</p>
 <ul>
 <li><strong>Display in the drawing</strong>: <em>Show section in plan</em> (the current section as a yellow line across the skeleton, temporary graphics) and <em>Region grips in the drawing</em> (the start and end of each region as a magenta line with a grip). These two apply to every composition until AutoCAD is closed and are not stored in the drawing.</li>
@@ -284,7 +295,7 @@ The tab title shows the number of entries. After switching drawings the report f
 <li><strong>This composition: output and layers</strong>: the settings of the open composition: <em>Lines (defaults)</em> (section interval, layer prefix), <em>Slope lines</em> (automatic mode, minimum slope, layer, main and additional step, short line length) and <em>Surface</em> (type, name, layers, rebuild with the lines). Before this version they were the <em>Output &amp; layers</em> node of the Structure tree.</li>
 </ul>
 
-<h2 id="section">15. Section viewer</h2>
+<h2 id="section">16. Section viewer</h2>
 <p>The section viewer shows any station with the target ground and, optionally, an existing ground surface and the skeleton surface. Enter a station or use the <em>Pick station</em> button to pick one in the plan; the <em>Fit section</em> button (or a double-click) zooms to the whole section.</p>
 <ul>
 <li>Click a link to select and edit it; drag its point to change its slope, distance or deltas.</li>
@@ -292,26 +303,26 @@ The tab title shows the number of entries. After switching drawings the report f
 <li>The ground shown in the section, the skeleton surface, <em>Show section in plan</em> and the region grips are set on the <a href="#tab-settings">Settings tab</a>. When there is no baseline yet, the viewer says so.</li>
 </ul>
 
-<h2 id="view3d">16. 3D view</h2>
+<h2 id="view3d">17. 3D view</h2>
 <p>The <strong>3D view</strong> tab, next to the section viewer, shows the whole structure or only a region as a simple 3D view of the lines, so you can check the design without leaving the palette. It only displays: it does not change the drawing.
 Orbit, pan and zoom with the mouse.</p>
 
-<h2 id="export">17. Export to DWG</h2>
+<h2 id="export">18. Export to DWG</h2>
 <p><em>Export to DWG...</em> saves the lines, transitions, slope lines and the outer boundary, as they are now, to a new drawing (same coordinates). The copy is a snapshot: it is not linked to the composition, later changes do not update it and the objects in this drawing stay as they are.
 Feature lines are exported as 3D polylines. Choose another file than the current drawing.</p>
 
-<h2 id="autoupdate">18. Live preview and Update preview</h2>
+<h2 id="autoupdate">19. Live preview and Update preview</h2>
 <p>With <strong>Live preview</strong> on (Settings tab, stored with the composition; a small <em>Live</em> label next to the <em>Update preview</em> button shows it), every edit in the palette and every change of the baseline or of a target surface updates the lines in the drawing (3D polylines and polylines in place); lines erased in the drawing are created again. This can be slow on large surfaces:
 switch Live preview off and press <strong>Update preview</strong> when you want to see the result. The preview is marked <em>out of date</em> after changes that were not applied yet.</p>
 
-<h2 id="storage">19. Where the data is stored</h2>
+<h2 id="storage">20. Where the data is stored</h2>
 <ul>
 <li>Compositions are stored <strong>in the drawing</strong> as JSON in an Xrecord of the named objects dictionary (<code>SPARK_SKELETON_COMPOSER</code>), so they travel with the DWG. Nothing is stored outside the drawing except log files.</li>
 <li>The lines, slope lines, transitions, surfaces and solids are ordinary drawing objects on the layers you chose; the app finds its own objects again to update them.</li>
 <li>A drawing made in Civil 3D opens in plain AutoCAD without loss; see <a href="#versions">AutoCAD and Civil 3D: what differs</a>.</li>
 </ul>
 
-<h2 id="versions">20. AutoCAD and Civil 3D: what differs</h2>
+<h2 id="versions">21. AutoCAD and Civil 3D: what differs</h2>
 <table>
 <tr><th></th><th>Civil 3D</th><th>AutoCAD (and verticals without Civil 3D)</th></tr>
 <tr><td>Baseline</td><td>3D polyline, polyline, feature line, alignment + profile, corridor baseline</td><td>3D polyline, polyline</td></tr>
@@ -326,7 +337,7 @@ switch Live preview off and press <strong>Update preview</strong> when you want 
 <p>A drawing made with Civil 3D opens in plain AutoCAD without loss: a composition with an alignment, feature line or corridor baseline is listed, its baseline reads <em>needs Civil 3D (...)</em>, nothing is computed or written for it and its stored data is left unchanged on save;
 lines with feature line output report <em>Feature line output needs Civil 3D</em>. Open the drawing in Civil 3D to work on them.</p>
 
-<h2 id="shortcuts">21. Keyboard and mouse</h2>
+<h2 id="shortcuts">22. Keyboard and mouse</h2>
 <table>
 <tr><th>Where</th><th>Action</th></tr>
 <tr><td>Palette</td><td><kbd>F1</kbd> opens this help.</td></tr>
@@ -336,7 +347,7 @@ lines with feature line output report <em>Feature line output needs Civil 3D</em
 <tr><td>Report</td><td>Select an entry: zoom to it in the drawing.</td></tr>
 </table>
 
-<h2 id="troubleshooting">22. Troubleshooting</h2>
+<h2 id="troubleshooting">23. Troubleshooting</h2>
 <table>
 <tr><th>Problem</th><th>What to check</th></tr>
 <tr><td>No ribbon button</td><td>The panel is on the <strong>Add-ins</strong> tab. If it is missing, type <code>SPKSKELETON</code>; check that the folder <code>%AppData%\Autodesk\ApplicationPlugins\Spark.SkeletonComposer.bundle</code> exists and that the product was restarted after the installation.</td></tr>
@@ -348,7 +359,7 @@ lines with feature line output report <em>Feature line output needs Civil 3D</em
 <tr><td>The help does not open</td><td>It opens the online page and, without a browser or network, the copy in the <code>Help</code> folder of the bundle.</td></tr>
 </table>
 
-<h2 id="faq">23. FAQ</h2>
+<h2 id="faq">24. FAQ</h2>
 <h4>Does it change my baseline?</h4>
 <p>No, except where you edit elevations or points in the Baseline tab; those edits change the baseline object like the feature line commands do.</p>
 <h4>Can I use it without Civil 3D?</h4>
@@ -358,21 +369,21 @@ lines with feature line output report <em>Feature line output needs Civil 3D</em
 <h4>Can I install it next to Spark.BIM?</h4>
 <p>Yes. The command <code>SPKSKELETON</code> and the assemblies <code>SparkSkeleton.*.dll</code> are different from Spark.BIM's <code>Civil3DSkeletonComposer</code>.</p>
 
-<h2 id="logs">24. Log files</h2>
+<h2 id="logs">25. Log files</h2>
 <p>The app writes a technical trace file, <code>%TEMP%\Spark.BIM\SkeletonComposer.log</code> (at most 5 MB, then <code>SkeletonComposer.log.old</code>): it records errors and a few events such as reading a surface. It contains no drawing contents and is never sent anywhere. If you ask for support you may attach it by e-mail; check it first.
 Libraries of the app can write log files to <code>%LocalAppData%\Spark\Logs</code>.</p>
 
-<h2 id="support">25. Support</h2>
+<h2 id="support">26. Support</h2>
 <p>Publisher: Stanislau Paulavitski<br>
 E-mail: <a href="mailto:s.pavlovitsky@gmail.com">s.pavlovitsky@gmail.com</a><br>
 Online: <a href="https://braileee.github.io/Spark.SkeletonComposer.Pages/">product page</a>, <a href="https://braileee.github.io/Spark.SkeletonComposer.Pages/help/">online help</a>, <a href="https://braileee.github.io/Spark.SkeletonComposer.Pages/privacy-policy.html">privacy policy</a><br>
 Source and issues: <a href="https://github.com/braileee/Spark.SkeletonComposer">https://github.com/braileee/Spark.SkeletonComposer</a></p>
 <p>When you write, please include the app version (1.0.0), the product and year (for example Civil 3D 2026), what you did and the trace file.</p>
 
-<h2 id="privacy">26. Privacy</h2>
+<h2 id="privacy">27. Privacy</h2>
 <p>Spark Skeleton Composer does not collect or transmit personal data or drawing data and makes no network connections. Compositions are stored in your drawing; a trace file stays on your computer. See the <a href="PrivacyPolicy.html">Privacy Policy</a>.</p>
 
-<h2 id="history">27. Version history</h2>
+<h2 id="history">28. Version history</h2>
 <table>
 <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
 <tr><td>1.0.0</td><td>2026-12-19</td><td>Initial release for AutoCAD and Civil 3D 2022 - 2027 from one installer: baselines, regions, lines with named methods, targets, slope lines, transitions, report, section viewer, 3D view, region grips, turn radius, surfaces and solids, export to DWG; drawing switching and deleted baselines handled.</td></tr>
