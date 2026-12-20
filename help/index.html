@@ -87,7 +87,7 @@ footer a{margin:0 4px}
 <li><a href="#tab-schedule">14. Schedule tab</a></li>
 <li><a href="#tab-settings">15. Settings tab</a></li>
 <li><a href="#section">16. Section viewer</a></li>
-<li><a href="#view3d">17. 3D view</a></li>
+<li><a href="#view3d">17. 3D view</a> (<a href="#surfaces-views">surfaces</a>, <a href="#hover">hover information</a>)</li>
 <li><a href="#export">18. Export to DWG</a></li>
 <li><a href="#autoupdate">19. Live preview and Update preview</a></li>
 <li><a href="#storage">20. Where the data is stored</a></li>
@@ -142,8 +142,8 @@ Compositions stored in drawings remain in the .dwg files and do no harm; the dra
 <ol>
 <li>Open a drawing that contains a baseline (a 3D polyline or polyline; in Civil 3D also a feature line, alignment or corridor) and run <code>SPKSKELETON</code>. The palette opens and can stay open while you work.</li>
 <li>Click the <strong>New composition</strong> button (plus icon, top of the palette) to create a composition and give it a name.</li>
-<li><strong>1 Baseline</strong>: click the <strong>Pick baseline in drawing</strong> button (arrow icon) and select the baseline. Its elevations appear in a table and can be edited.</li>
-<li><strong>2 Structure</strong>: right-click the baseline and add a line (<em>Add line from baseline</em>), choose left or right, a method such as <em>Width and slope</em>, and the values (for example width 3.5 m, slope -2%). Add more lines to a line with <em>Add line from this line</em>.</li>
+<li><strong>Baseline</strong> tab: click the <strong>Pick baseline in drawing</strong> button (arrow icon) and select the baseline. Its elevations appear in a table and can be edited.</li>
+<li><strong>Structure</strong> tab: right-click the baseline and add a line (<em>Add line from baseline</em>), or select the region and use the buttons above its <em>line table</em>. In the table choose left or right, a method such as <em>Width and slope</em>, and the values (for example width 3.5 m, slope -2%). Add more lines to a line with <em>Add line from this line</em>.</li>
 <li>Press the <strong>Update preview</strong> button (blue, in the bottom bar), or tick <strong>Live preview</strong> on the <strong>Settings</strong> tab: the lines appear in the drawing. The section viewer on the right shows the current station.</li>
 <li>Optional: transitions, a surface, solids, <em>Export to DWG...</em>.</li>
 </ol>
@@ -152,8 +152,8 @@ Compositions stored in drawings remain in the .dwg files and do no harm; the dra
 <p><code>SPKSKELETON</code> opens the Skeleton Composer palette (an AutoCAD <em>PaletteSet</em>). It can be docked left, right or at the bottom, floated, or set to auto-hide; AutoCAD remembers the layout. Running the command again shows the open palette.</p>
 <ul>
 <li><strong>Top bar</strong>: the composition list with the buttons <em>New composition</em> and <em>Delete composition</em>. <strong>Bottom bar</strong>: the status line and warnings, the buttons <em>Export to DWG...</em>, <em>Create surface</em> (<em>Rebuild surface</em> once the skeleton has one) and <em>Update preview</em>; <em>Out of date</em> when edits are not in the drawing yet, and a small <em>Live</em> label while Live preview is on.</li>
-<li><strong>Left</strong>: the workflow tabs <em>1 Baseline</em>, <em>2 Structure</em>, <em>3 Transitions</em>, <em>4 Report</em>, <em>5 Surface</em>, <em>6 Solids</em> and <em>7 Schedule</em>, and last the <em>Settings</em> tab (gear icon) with the display settings and the output settings of the composition.</li>
-<li><strong>Right</strong>: the section viewer and the 3D view, one tab each.</li>
+<li><strong>Left</strong>: the tabs <em>Baseline</em>, <em>Structure</em>, <em>Transitions</em>, <em>Report</em>, <em>Surface</em>, <em>Solids</em> and <em>Schedule</em>, and last <em>Settings</em> (display settings and the output settings of the composition). Every tab is an <strong>icon</strong>; the selected tab also shows its name, and hovering over a tab shows a tooltip that says what it is for. The Report icon carries a small badge with the number of issues.</li>
+<li><strong>Right</strong>: the section viewer and the 3D view, one icon tab each (same behaviour).</li>
 </ul>
 <p>The palette follows the drawing you work in: switching to another drawing switches the composition list at once and does not write anything into the drawing you left. Closing the palette hides the section line in the plan view; running the command shows it again.</p>
 
@@ -191,15 +191,15 @@ While the drawing has no composition, or the composition has no baseline yet, a 
 <p>The editor under the tree has a <strong>header that stays in place</strong> and a body that scrolls. For a line the header shows its colour, its <em>name</em> (edit it there), the side and link in short, and the icon buttons of the line:
 <em>Add line from this line</em> and <em>Delete line</em>, then <em>Copy settings</em>, <em>Paste all settings</em>, <em>Paste geometry</em> and <em>Paste output</em>. The body starts with what is edited most, so it is visible without scrolling:</p>
 <ol>
-<li>the <em>Link</em>: how the line is derived from its parent (method, slope, width, targets and so on);</li>
-<li><em>From</em> (the parent), <em>Side</em> and <em>Region</em>;</li>
-<li>the <em>Slope lines</em> box with a sentence saying where the line gets slope lines, or why not; the gear button next to it opens the slope line settings of the composition on the Settings tab;</li>
+<li>the <a href="#line-table">line table</a> of the region (all lines, one row each), with the selected line's row selected;</li>
+<li>below it what does not fit a cell: the target surface with its pick button, the sentence that explains the slope, the offset and elevation targets, and the <em>Region</em> of the line;</li>
+<li>a sentence saying where the line gets slope lines, or why not; the gear button next to it opens the slope line settings of the composition on the Settings tab (the <em>Slope lines</em> check box is a column of the table);</li>
 <li>four <strong>collapsible sections</strong>, closed at first, whose title shows their state: <em>Corners</em> (turn radius and spikes, e.g. &ldquo;radius 30 m &middot; spikes off&rdquo;), <em>Removed points</em> and <em>Straight stretches</em> (how many), and <em>Output</em> (what the line creates, its colour and layer, e.g. &ldquo;3D polyline &middot; Red &middot; SKEL-Edge R&rdquo;).
 Click a title (or press Space on it) to open or close the section. The sections you open stay open when you select another line (until AutoCAD is closed).</li>
 </ol>
-<p>Selecting another node shows its editor from the top. A region has the same layout: its name, the number of lines and the buttons <em>Add line from baseline</em> and <em>Delete region</em> in the header; start, end and section step, then the target mapping in the body.</p>
+<p>Selecting another node shows its editor from the top. A region has the same layout: its name, the number of lines and the buttons <em>Add line from baseline</em> and <em>Delete region</em> in the header; in the body start, end and section step, then the <a href="#line-table">line table</a> with all lines of the region, then the target mapping.</p>
 <ul>
-<li><strong>Several lines at once:</strong> <em>Ctrl+click</em> a line in the tree to add it to the selection (or to take it out again); <em>Shift+click</em> selects all lines between the line shown and the clicked one (Ctrl+Shift+click adds them to the selection). The selected lines are highlighted in the tree and in the drawing.
+<li><strong>Several lines at once:</strong> <em>Ctrl+click</em> a line in the tree (or select rows in the table) to add it to the selection (or to take it out again); <em>Shift+click</em> selects all lines between the line shown and the clicked one (Ctrl+Shift+click adds them to the selection). The selected lines are highlighted in the tree, the table, the section view (all of them) and the drawing (thick cyan transient lines, also before any output exists).
 Only lines of the open composition can be selected together; a plain click ends the selection.
 While two or more lines are selected, a banner above the editor lists them, and <strong>a change to a field in the editor is applied to all of them</strong> (side, link and its fields, turn radius, spikes, output, colour, layer, slope lines).
 Name, <em>From</em>, <em>Region</em>, removed points, straight stretches stay per line. <em>Apply all settings of this line to the others</em> writes every setting of the shown line to the other selected lines.
@@ -210,8 +210,20 @@ In plain AutoCAD a feature line output (from a drawing made with Civil 3D) is no
 </ul>
 <p>A region can also keep a list of <em>Removed points</em> of the baseline and <em>Straight stretches</em> (two picked points joined by a straight piece instead of the baseline's curve).</p>
 
+<h3 id="line-table">The line table</h3>
+<p>Select a <strong>region</strong> (or a line) in the tree and the editor shows a table of <em>all lines of the region</em>, parents first (children are indented), one row per line:
+colour, <em>Name</em>, <em>From</em> (the baseline or a line of the region; a line cannot start from its own descendant), <em>Side</em>, <em>Method</em>, <em>Width</em>, <em>Slope</em>, <em>Cut slope</em>, <em>Fill</em> and <em>Cut</em> (slope to surface), <em>Delta X</em>, <em>Delta Y</em>, <em>Offset</em> and <em>Elevation</em> (from the baseline),
+<em>Target elevation</em>, <em>Relative elevation</em>, <em>Relative to</em>, <em>Surface</em>, <em>Reverse</em>, <em>Slope lines</em> and <em>Absolute elevation</em>. The first two columns stay in place while the table scrolls sideways. The headers carry the length unit of the Settings tab.
+A cell that the method of the row does not use is empty: <em>Width</em> is used by <em>Width and slope</em> and <em>Distance on surface</em>, <em>Slope</em> by every method except the delta and the offset and elevation methods, the <em>Surface</em> column by <em>Slope to surface</em>, <em>Distance on surface</em> and <em>Slope to a relative elevation</em> relative to the surface, and so on.
+Values are typed in the display units exactly like in the fields: <kbd>Enter</kbd> applies the cell and moves on, <kbd>Esc</kbd> shows the stored value again.</p>
+<ul>
+<li><strong>Absolute elevation</strong> is the elevation of the line's point in the section at the current station (the section view's value; a dash when the line has no point there). It is read-only, except for <em>Slope to an elevation</em> (it is the target elevation) and <em>Offset and elevation</em> (typing a value sets the elevation above the baseline: typed value minus the baseline elevation at the station).</li>
+<li><strong>Several rows at once:</strong> click the colour dot of a row to select it; <em>Ctrl+click</em> adds or removes a row, <em>Shift+click</em> selects a range. The selected rows are the lines selected in the tree (and the other way round), they are highlighted in the section and in the drawing, and <strong>a change to a cell is applied to the same column of every selected row</strong> where the column is used by the row's method (one update of the preview). Name and <em>From</em> stay per row.</li>
+<li>The buttons above the table: <em>Add line from baseline</em> (in the region of the table), <em>Add line from the selected line</em>, <em>Delete selected lines</em> (several lines ask for confirmation) and <em>?</em> (the picture of fill and cut). The new line is selected in the table and in the tree.</li>
+<li>With a <em>region</em> selected, selecting rows does not leave the region; with a <em>line</em> selected, the editor below the table shows that line's other settings (corners, removed points, straight stretches, output).</li>
+</ul>
 <h3 id="methods">Line methods</h3>
-<p>In the line editor the fields of the chosen method follow its name: <em>Method</em>, then its values in the order of the method name (for <em>Width and slope</em>: width, then slope), and <strong>Reverse direction</strong> last, in its own <em>Direction</em> column on the same line as the fields. <em>Slope to surface</em> shows fill slope, the <em>Fill / cut</em> check boxes, cut slope and the target surface.</p>
+<p>In the <a href="#line-table">line table</a> a row shows the cells its method uses (the others are empty). The quick editor in the section shows the fields of the method in the order of its name (for <em>Width and slope</em>: width, then slope).</p>
 <p>The methods are named after the Subassembly Composer links and grading criteria:</p>
 <table>
 <tr><th>Method</th><th>What it does</th></tr>
@@ -220,7 +232,7 @@ In plain AutoCAD a feature line output (from a drawing made with Civil 3D) is no
 <tr><td>Offset and elevation</td><td>Absolute offset from the baseline and elevation (relative to the baseline).</td></tr>
 <tr><td>Slope to surface</td><td>Cut and fill slopes that run until they meet a ground surface, at any distance (options: use cut, use fill).</td></tr>
 <tr><td>Slope to an elevation</td><td>A slope that runs until an elevation is reached.</td></tr>
-<tr><td>Slope to a relative elevation</td><td>A slope that runs until an elevation above or below the baseline or the parent line is reached.</td></tr>
+<tr><td>Slope to a relative elevation</td><td>A slope that runs until an elevation above or below the baseline, the parent line or <strong>the target surface</strong> is reached. <em>Relative to: Surface</em>: the link runs from the parent with its slope until it meets the surface raised by the relative elevation (negative: lowered), e.g. a ditch 0.5 m below the ground. It uses the <em>Surface</em> column and the search and limits of <em>Slope to surface</em>; with no surface, or when the link never reaches it, the line is reported.</td></tr>
 <tr><td>Distance on surface</td><td>The elevation is taken from a surface at the given distance.</td></tr>
 <tr><td>Delta X + delta Y</td><td>Combined horizontal and vertical step.</td></tr>
 </table>
@@ -259,7 +271,7 @@ so the lines end in the transition. The table lists name, station, from, to, ang
 
 <h2 id="tab-report">11. Report tab</h2>
 <p>The Report lists what could not be built or was built with default values: the line, the region, the stations, the issue and the coordinates (X, Y, Z of the point). Warnings are yellow, errors red. <em>Check now</em> recomputes the report, <em>Go to line</em> (or selecting an entry) zooms to the place in the drawing.
-The tab title shows the number of entries. After switching drawings the report fills in again in the background.</p>
+The Report icon shows the number of entries in a small badge. After switching drawings the report fills in again in the background.</p>
 
 <h2 id="tab-surface">12. Surface tab</h2>
 <p>Builds a surface from the computed lines: the lines are breaklines, the outermost lines of each section the outer boundary. You choose what to build from: a whole composition (one surface of the composition), regions or single lines, also lines picked in the drawing.</p>
@@ -278,7 +290,7 @@ The tab title shows the number of entries. After switching drawings the report f
 </ul>
 
 <h2 id="tab-schedule">14. Schedule tab</h2>
-<p>The tab <em>7 Schedule</em> lists lengths, areas and volumes in three cards. The drawing units are taken as metres; the tables show them in the length unit of the <a href="#tab-settings">Settings tab</a> (areas and volumes in its square and cubic unit). The buttons at the top are <em>Insert tables in the drawing</em>, <em>Export to Excel</em>, <em>Refresh</em> (computes the lines again, like <em>Check now</em> on the Report tab, and reads the drawing again) and <em>Copy to clipboard</em> (the three tables as text separated by tabs, one block per table, numbers in your regional format: paste them into Excel). <em>Export to Excel</em> asks for a file name (<em>&lt;composition&gt; schedule.xlsx</em>) and saves a workbook with one sheet per table that has rows (<em>Lines</em>, <em>Surfaces</em>, <em>Solids</em>): a styled header row with the unit symbols, numbers as real numbers in the display unit, unknown values empty. <em>Insert tables in the drawing</em> asks for a point (the upper left corner of the first table) and inserts one AutoCAD table per table that has rows, stacked downward, each with a title row, a header row and the data rows, in model space on the layer <code>SKEL-SCHEDULE</code>, in the current table style, with the <em>Table text height</em> typed at the top of the tab (drawing units, default 2.5, remembered). The clipboard, Excel and the tables in the drawing show the same rows in the same units.</p>
+<p>The <em>Schedule</em> tab lists lengths, areas and volumes in three cards. The drawing units are taken as metres; the tables show them in the length unit of the <a href="#tab-settings">Settings tab</a> (areas and volumes in its square and cubic unit). The buttons at the top are <em>Insert tables in the drawing</em>, <em>Export to Excel</em>, <em>Refresh</em> (computes the lines again, like <em>Check now</em> on the Report tab, and reads the drawing again) and <em>Copy to clipboard</em> (the three tables as text separated by tabs, one block per table, numbers in your regional format: paste them into Excel). <em>Export to Excel</em> asks for a file name (<em>&lt;composition&gt; schedule.xlsx</em>) and saves a workbook with one sheet per table that has rows (<em>Lines</em>, <em>Surfaces</em>, <em>Solids</em>): a styled header row with the unit symbols, numbers as real numbers in the display unit, unknown values empty. <em>Insert tables in the drawing</em> asks for a point (the upper left corner of the first table) and inserts one AutoCAD table per table that has rows, stacked downward, each with a title row, a header row and the data rows, in model space on the layer <code>SKEL-SCHEDULE</code>, in the current table style, with the <em>Table text height</em> typed at the top of the tab (drawing units, default 2.5, remembered). The clipboard, Excel and the tables in the drawing show the same rows in the same units.</p>
 <ul>
 <li><strong>Lines (open composition)</strong>: one row for the baseline, then one row per line in the order of the Structure tree (region, then line); columns <em>Line</em>, <em>Region</em>, <em>2D length</em> (plan) and <em>3D length</em> (with the elevations). The lengths are those of the <strong>last computation</strong> (pieces of a line over several stretches are added); the baseline row is the length of the whole baseline, not only of the regions. A note says when the lengths are out of date: press <em>Update preview</em> (or <em>Refresh</em>). A line that has not been computed shows a dash. Below the table: the total of the lines (without the baseline).</li>
 <li><strong>Surfaces</strong>: the surfaces this plug-in made in the drawing &ndash; the own surface of every composition and the surfaces of the Surface tab (Civil 3D TIN surfaces, AutoCAD meshes, AutoCAD surfaces) &ndash; with <em>Name</em>, <em>Type</em>, <em>Composition</em> (only for the own surface of a composition), <em>2D area</em> and <em>3D area</em>.</li>
@@ -287,26 +299,43 @@ The tab title shows the number of entries. After switching drawings the report f
 <p>Surfaces and solids are found by a label (XData <code>SPARK_SKELETON_OUTPUT</code>) the plug-in writes on what it creates, so surfaces and solids made by an earlier version of the plug-in carry no label: AutoCAD meshes and surfaces made earlier are found by their older label; a TIN surface made earlier is found only as the own surface of a composition. The drawing is read only when you open the tab, press <em>Refresh</em> and after the plug-in wrote a surface or a solid. A dash means the value could not be read (for example an AutoCAD surface that cannot be divided into faces).</p>
 
 <h2 id="tab-settings">15. Settings tab</h2>
-<p>The last tab of the left side (gear icon) holds what is not part of the workflow, in five cards:</p>
+<p>The last tab of the left side (gear icon) holds what is not part of the workflow, in four cards (the choice of surfaces for the section and the 3D view moved to the views, see below):</p>
 <ul>
 <li><strong>Units</strong>: how slopes and lengths are <em>shown and typed</em>: <em>Slope</em> as percent (-2.5%), per mille (-25&permil;), degrees (-1.43&deg;) or rise:run (1:40); <em>Length</em> as millimetres, centimetres, metres, feet or inches. The values stay stored in the drawing in metres (and slopes as typed); only the display changes: the slope and cut slope fields, the width, delta, offset, elevation, turn radius and spike fields of the line editor and of the quick editor in the section, the texts of the tree, the link label in the section and the Schedule tab. A bare number gets the format of the setting (for rise:run a bare <em>n</em> means 1:<em>n</em>); any format can be typed whatever the setting (<code>1:3</code>, <code>5%</code>, <code>2.5&deg;</code>), and a length can carry a unit (<code>2ft</code>, <code>150mm</code>, <code>12in</code>, <code>3.5m</code>). Stations, the section interval, the steps of the slope lines, the depth of solids and the baseline table keep the drawing units. The choice is kept per user (<code>%APPDATA%\Spark.SkeletonComposer\settings.json</code>), not in the drawing.</li>
-<li><strong>Display in the drawing</strong>: <em>Show section in plan</em> (the current section as a yellow line across the skeleton, temporary graphics) and <em>Region grips in the drawing</em> (the start and end of each region as a magenta line with a grip). These two apply to every composition until AutoCAD is closed and are not stored in the drawing.</li>
+<li><strong>Display in the drawing</strong>: <em>Show section in plan</em> (the current section as a yellow line across the skeleton, temporary graphics) and <em>Region grips in the drawing</em> (the start and end of each region as a magenta line with a grip). <em>Show line info when hovering in the drawing</em> (see <a href="#hover">Hover information</a>). The first two apply to every composition until AutoCAD is closed and are not stored in the drawing; the third is kept per user.</li>
 <li><strong>Preview</strong>: <em>Live preview</em> (see <a href="#autoupdate">Live preview and Update preview</a>); stored with the composition.</li>
-<li><strong>Section view</strong>: <em>Ground in section</em> (an existing surface drawn as a solid line in the section), <em>Skeleton surface</em> (the surface built from this skeleton, dashed) and <em>Refresh surfaces</em>; stored with the composition. The vertical exaggeration is chosen above the section.</li>
 <li><strong>This composition: output and layers</strong>: the settings of the open composition: <em>Lines (defaults)</em> (section interval, layer prefix), <em>Slope lines</em> (automatic mode, minimum slope, layer, main and additional step, short line length) and <em>Surface</em> (type, name, layers, rebuild with the lines). Before this version they were the <em>Output &amp; layers</em> node of the Structure tree.</li>
 </ul>
 
 <h2 id="section">16. Section viewer</h2>
-<p>The section viewer shows any station with the target ground and, optionally, an existing ground surface and the skeleton surface. Enter a station or use the <em>Pick station</em> button to pick one in the plan; the <em>Fit section</em> button (or a double-click) zooms to the whole section.</p>
+<p>The section viewer shows any station with the ground of the <a href="#surfaces-views">shown surfaces</a>: the target surfaces of the lines, the skeleton surface and the surfaces you add. Enter a station or use the <em>Pick station</em> button to pick one in the plan; the <em>Fit section</em> button (or a double-click) zooms to the whole section.</p>
 <ul>
 <li>Click a link or a point to select its line: a small <strong>quick editor</strong> opens next to the point with the fields of the line's method (for <em>Width and slope</em>: width and slope; for <em>Delta X and delta Y</em>: both deltas; and so on, in the same order as in the line editor). <kbd>Enter</kbd> applies the typed value and the preview updates, <kbd>Esc</kbd> or the close button hides the editor until another line is selected. It is not shown for the baseline, a region or several selected lines, or when the point is outside the visible part of the section. Points cannot be dragged in the section; the full settings (method, targets, surface, reverse direction) are in the Structure tab.</li>
 <li><em>Move section in plan</em> (under the section) lets the section follow the cursor along the baseline; the section line in the plan also has a grip.</li>
-<li>The ground shown in the section, the skeleton surface, <em>Show section in plan</em> and the region grips are set on the <a href="#tab-settings">Settings tab</a>. When there is no baseline yet, the viewer says so.</li>
+<li>The <strong>Surfaces</strong> button (above the section) chooses the ground lines, see <a href="#surfaces-views">Surfaces in the section and the 3D view</a>. Every ground line carries the name of its surface; target surfaces are dashed.</li>
+<li>The absolute <strong>elevation</strong> of the baseline point and of the points of the lines is written next to them, in the length unit of the Settings tab: always for the baseline and the selected line, for the outermost points, and for the others where there is room.</li>
+<li><em>Show section in plan</em> and the region grips are set on the <a href="#tab-settings">Settings tab</a>. When there is no baseline yet, the viewer says so.</li>
 </ul>
 
 <h2 id="view3d">17. 3D view</h2>
 <p>The <strong>3D view</strong> tab, next to the section viewer, shows the whole structure or only a region as a simple 3D view of the lines, so you can check the design without leaving the palette. It only displays: it does not change the drawing.
 Orbit, pan and zoom with the mouse.</p>
+<ul>
+<li><strong>Surfaces</strong>: the <em>Surfaces</em> button (same list as in the section) chooses the surfaces. They are drawn as simplified translucent meshes (a coarse grid along the skeleton, a little wider than it), under the lines; a surface that does not reach the skeleton is left out. The meshes are sampled once and kept until the surface, the baseline or the scope changes.</li>
+<li><strong>Solids</strong>: the solids made in the <em>Solids</em> tab (and the surface built from the skeleton) are shown as simplified meshes (blue); a solid that cannot be faceted is shown as the box around it. <em>Show solids</em> switches them off. They are read from the drawing when the tab opens, on <em>Refresh</em> in the Surfaces list and after the composer created a surface or solids.</li>
+<li><strong>Hover</strong>: hold the cursor over a line to see its name, region, station, elevation, elevation above the baseline, offset and the slope of its link; over the baseline: station, elevation and region. See <a href="#hover">Hover information</a>.</li>
+</ul>
+
+<h2 id="surfaces-views">Surfaces in the section and the 3D view</h2>
+<p>The <em>Surfaces</em> button of the section and of the 3D view opens one check list, shared by both views and stored with the composition:</p>
+<ul>
+<li>Every surface that is the <strong>target of a line</strong> of the open composition (slope to surface, distance on surface, a relative elevation to a surface) is always shown; its check box cannot be cleared.</li>
+<li>The <strong>skeleton surface</strong> (built in the Surface tab) is shown when it exists; clear its check box to hide it.</li>
+<li>Check any other surface of the drawing (Civil 3D surfaces, AutoCAD meshes and surfaces) to <strong>add</strong> it to both views. <em>Refresh</em> reads the surfaces of the drawing again.</li>
+</ul>
+
+<h2 id="hover">Hover information</h2>
+<p>Hold the cursor over the baseline or a line of the skeleton and a tooltip tells what is there: the name of the line and its region, the station, the elevation, the elevation above the baseline, the offset (left or right) and the slope of the link from its parent. It works in the 3D view and in the drawing (the cursor over the baseline object or over a line the plug-in wrote). The values come from the last computation of the skeleton, in the display units of the Settings tab; nothing is read from the drawing while you move the cursor. In the drawing the tooltip can be switched off with <em>Show line info when hovering in the drawing</em> on the Settings tab.</p>
 
 <h2 id="export">18. Export to DWG</h2>
 <p><em>Export to DWG...</em> saves the lines, transitions, slope lines and the outer boundary, as they are now, to a new drawing (same coordinates). The copy is a snapshot: it is not linked to the composition, later changes do not update it and the objects in this drawing stay as they are.
