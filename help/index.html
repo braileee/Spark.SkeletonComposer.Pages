@@ -184,8 +184,20 @@ While the drawing has no composition, or the composition has no baseline yet, a 
 <ul>
 <li>Right-click a baseline: <em>Add empty region at a picked point</em>, <em>Add region at a picked point (copy of the lines there)</em>, <em>Add region at the section station</em>, <em>Pick another baseline</em>, <em>Add line from baseline</em>.</li>
 <li>Right-click a region: add a line, split it at a picked point (the lines are copied), pick the start or the end of the region, copy all its lines to a region of any composition, copy the region with its lines to another composition, create a TIN surface from its lines (Civil 3D), delete it.</li>
+<li>Export and import a region (the <em>Export region to a file</em> and <em>Import region from a file</em> buttons in the header of the region editor, or the region's context menu): see <a href="#region-file">Exporting and importing a region</a>.</li>
 <li>Right-click a line: <em>Add line from this line</em>, copy the line with its child lines to a region, delete it.</li>
 <li>The icon buttons above the tree, in groups: <em>Add line</em> | <em>Split region at picked point</em>, <em>Split region at section</em> | <em>Delete selected</em> | <em>Expand all</em>, <em>Collapse all</em>.</li>
+</ul>
+<h3 id="region-file">Exporting and importing a region</h3>
+<p><em>Export region to a file</em> saves the selected region as a <code>.json</code> file (default name <em>&lt;composition&gt; - &lt;region&gt;.json</em>): the section step of the region and <strong>all its lines</strong> with every setting &ndash; method and link values, side, parent, colour, layer, output type, turn radius and spikes, removed points, straight stretches, slope line box, corridor key &ndash; in metres, whatever the display units are.
+The stations of the region and the drawing objects are not saved.</p>
+<p><em>Import region from a file</em> applies such a file to the <strong>whole selected region</strong>: after a question all existing lines of the region are removed (their drawing objects are erased, as when you delete lines) and the lines of the file are added with new ids. The parents are kept inside the file (a parent that is not in the file means the baseline). The region keeps its name, its start and end stations and its corridor region, and takes the <em>Section step</em> from the file. Then press <em>Update preview</em> (or use Live preview) to draw the lines.</p>
+<ul>
+<li><strong>Target surfaces:</strong> the file stores the name of each target surface. The surface is kept when the handle is a surface of this drawing with that name, otherwise the surface of this drawing with that name is used, otherwise the target is cleared and the status line says for example <em>Surface 'EG' not found: set the target surface of Ditch L, Daylight L</em>.</li>
+<li><strong>Offset and elevation targets</strong> (polylines, feature lines, 3D polylines): kept only when the object still exists here and has the same type and layer; otherwise cleared and listed in the status line.</li>
+<li>Removed points and straight stretches are kept only where their stations lie within the selected region (they belong to positions along the baseline); the others are left out and counted in the status line.</li>
+<li>Straight stretches that joined a line to a line outside the file are left out; a feature line output becomes a 3D polyline in AutoCAD without Civil 3D. The status line lists what was adjusted.</li>
+<li>A file with another <code>format</code>, a newer <code>version</code> or a length unit other than metres, or one that is not valid JSON, is refused with the reason and nothing is changed. Unknown properties are ignored.</li>
 </ul>
 <h3 id="line-editor">The line editor, several lines, copy and paste of settings</h3>
 <p>The editor under the tree has a <strong>header that stays in place</strong> and a body that scrolls. For a line the header shows its colour, its <em>name</em> (edit it there), the side and link in short, and the icon buttons of the line:
